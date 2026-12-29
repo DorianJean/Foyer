@@ -7,17 +7,21 @@ using System.Text.Json;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
-namespace KupferKino;
+namespace Foyer;
 
 /// <summary>Gemeinsame Quiz-Bestenliste für alle Profile und Geräte.</summary>
 [ApiController]
 [Authorize]
-[Route("KupferKino/Bestenliste")]
+[Route("Foyer/Bestenliste")]
 public class BestenlisteController : ControllerBase
 {
     private static readonly object _sperre = new();
 
-    private static string Datei => Path.Combine(Plugin.Instance!.DataFolderPath, "bestenliste.json");
+    // Neben den Einstellungen, damit die Liste Aktualisierungen des Plugins übersteht
+    private static string Datei => Path.Combine(Path.GetDirectoryName(Plugin.Instance!.ConfigurationFilePath)!, "Foyer.bestenliste.json");
+
+    // Ablage bis Version 1.2
+    private static string AlteDatei => Path.Combine(Path.GetDirectoryName(Path.GetDirectoryName(Datei)!) ?? string.Empty, "KupferKino", "bestenliste.json");
 
     [HttpGet]
     public ActionResult<IEnumerable<Eintrag>> Hole()
@@ -50,7 +54,7 @@ public class BestenlisteController : ControllerBase
             liste.TryGetValue(schluessel, out var bisher);
             if (bisher is null || punkte > bisher.Punkte)
             {
-                liste[schluessel] = new Eintrag(User.FindFirst(ClaimTypes.Name)?.Value ?? "Unbekannt", punkte, DateTime.UtcNow);
+                liste[schluessel] = new Eintrag(User.FindFirst(ClaimTypes.Name)?.Value ?? "?", punkte, DateTime.UtcNow);
                 Directory.CreateDirectory(Path.GetDirectoryName(Datei)!);
                 var neu = Datei + ".neu";
                 System.IO.File.WriteAllText(neu, JsonSerializer.Serialize(liste));
@@ -68,9 +72,10 @@ public class BestenlisteController : ControllerBase
     {
         try
         {
-            if (System.IO.File.Exists(Datei))
+            var datei = System.IO.File.Exists(Datei) ? Datei : AlteDatei;
+            if (System.IO.File.Exists(datei))
             {
-                return JsonSerializer.Deserialize<Dictionary<string, Eintrag>>(System.IO.File.ReadAllText(Datei)) ?? new();
+                return JsonSerializer.Deserialize<Dictionary<string, Eintrag>>(System.IO.File.ReadAllText(datei)) ?? new();
             }
         }
         catch (JsonException)

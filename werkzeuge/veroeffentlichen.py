@@ -12,22 +12,23 @@ from pathlib import Path
 
 wurzel = Path(__file__).resolve().parent.parent
 repo = sys.argv[1]
-version = re.search(r"<Version>([\d.]+)</Version>", (wurzel / "src/KupferKino.csproj").read_text("utf-8"))[1]
+version = re.search(r"<Version>([\d.]+)</Version>", (wurzel / "src/Foyer.csproj").read_text("utf-8"))[1]
 
-paket = wurzel / "ausgabe" / f"KupferKino_{version}.zip"
+paket = wurzel / "ausgabe" / f"Foyer_{version}.zip"
 with zipfile.ZipFile(paket, "w", zipfile.ZIP_DEFLATED) as z:
-    z.write(wurzel / "ausgabe/KupferKino.dll", "KupferKino.dll")
+    z.write(wurzel / "ausgabe/Foyer.dll", "Foyer.dll")
 
 datei = wurzel / "manifest.json"
-manifest = json.loads(datei.read_text("utf-8")) if datei.exists() else [{
+manifest = json.loads(datei.read_text("utf-8")) if datei.exists() else [{"versions": []}]
+# Die Kennung (guid) nie ändern: daran erkennt Jellyfin das Plugin wieder
+manifest[0].update({
     "guid": "6f3c1c52-7d0b-4f0e-9a43-2b8e5f6c7a10",
-    "name": "KupferKino",
-    "description": "Banner, Welten, Vorschläge, Quiz und Design für KupferKino.",
-    "overview": "KupferKino als Plugin",
+    "name": "Foyer",
+    "description": "A cinema-style home screen for Jellyfin: banner, worlds, suggestions, movie quiz and themes. German and English.",
+    "overview": "A cinema-style home screen",
     "owner": "Garothikal Games",
     "category": "General",
-    "versions": [],
-}]
+})
 alte = [v for v in manifest[0]["versions"] if v["version"] != version]
 manifest[0]["versions"] = [{
     "version": version,

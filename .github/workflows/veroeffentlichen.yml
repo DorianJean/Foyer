@@ -1,7 +1,7 @@
 name: Plugin veröffentlichen
 
 # Läuft bei jeder Änderung. Eine neue Version erscheint nur,
-# wenn die Nummer in src/KupferKino.csproj noch nicht veröffentlicht ist.
+# wenn die Nummer in src/Foyer.csproj noch nicht veröffentlicht ist.
 on:
   push:
     branches: [main]
@@ -27,7 +27,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          v=$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' src/KupferKino.csproj)
+          v=$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' src/Foyer.csproj)
           echo "nummer=$v" >> "$GITHUB_OUTPUT"
           if gh release view "v$v" >/dev/null 2>&1; then
             echo "Version $v gibt es schon, nichts zu tun."
@@ -47,7 +47,7 @@ jobs:
           git -C jellyfin fetch -q --depth 1 https://github.com/jellyfin/jellyfin "$JELLYFIN_STAND"
           git -C jellyfin checkout -q FETCH_HEAD
           rm -f jellyfin/global.json
-          dotnet build src/KupferKino.csproj -c Release -o ausgabe -p:JellyfinQuelle="$PWD/jellyfin"
+          dotnet build src/Foyer.csproj -c Release -o ausgabe -p:JellyfinQuelle="$PWD/jellyfin"
 
       - name: Veröffentlichen
         if: steps.version.outputs.neu == 'ja'
@@ -56,7 +56,7 @@ jobs:
           NUMMER: ${{ steps.version.outputs.nummer }}
         run: |
           python3 werkzeuge/veroeffentlichen.py "$GITHUB_REPOSITORY"
-          gh release create "v$NUMMER" "ausgabe/KupferKino_$NUMMER.zip" --target "$GITHUB_SHA" --title "KupferKino $NUMMER" --notes-file aenderungen.txt
+          gh release create "v$NUMMER" "ausgabe/Foyer_$NUMMER.zip" --target "$GITHUB_SHA" --title "Foyer $NUMMER" --notes-file aenderungen.txt
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add manifest.json

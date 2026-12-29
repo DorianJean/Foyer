@@ -1,0 +1,892 @@
+/* ==========================================================
+   Foyer - Design (abschaltbar in den Einstellungen)
+   Farben und Logo kommen aus der Datei farben.css, die das Plugin erzeugt.
+   ========================================================== */
+
+/* ---------- Grundlage ---------- */
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body,
+.backgroundContainer,
+.skinBody {
+  background: radial-gradient(ellipse at 20% 0%, var(--bg-mid) 0%, var(--bg-deep) 60%) fixed !important;
+  color: var(--text);
+  font-family: "Segoe UI", "Helvetica Neue", Arial, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.backdropContainer,
+.backgroundContainer.withBackdrop {
+  background-color: var(--bg-deep) !important;
+}
+
+::selection {
+  background: var(--copper);
+  color: #1b0f06;
+}
+
+/* Sichtbarer Fokus für Tastatur und Fernbedienung */
+a:focus-visible,
+button:focus-visible,
+.emby-button:focus-visible {
+  outline: 2px solid var(--copper-light);
+  outline-offset: 2px;
+}
+
+/* ---------- Kopfleiste ---------- */
+.skinHeader,
+.MuiAppBar-root {
+  background: linear-gradient(180deg, rgba(4, 7, 20, 0.92) 0%, rgba(4, 7, 20, 0) 100%) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+/* Alle Bibliotheks-Links neben dem Servernamen ausblenden */
+:root[data-kk-links="aus"] .MuiAppBar-root .MuiToolbar-root .MuiStack-root > a.MuiButton-sizeMedium {
+  display: none !important;
+}
+
+/* ---------- Seitenmenü ---------- */
+.mainDrawer {
+  background: linear-gradient(180deg, var(--bg-mid), var(--bg-deep)) !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.navMenuOption {
+  border-radius: 10px;
+  margin: 2px 10px;
+  transition: background 0.25s var(--ease);
+}
+
+.navMenuOption:hover {
+  background: rgba(255, 255, 255, 0.07) !important;
+}
+
+.navMenuOption-selected {
+  background: linear-gradient(135deg, var(--copper-light), var(--copper)) !important;
+  color: #1b0f06 !important;
+}
+
+/* ---------- Abschnittstitel ---------- */
+.sectionTitle {
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--text);
+}
+
+/* ---------- Poster-Karten ---------- */
+@keyframes kk-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.card {
+  animation: kk-card-in 0.5s var(--ease) both;
+}
+
+.cardBox {
+  border-radius: 12px;
+  transition: transform 0.35s var(--ease);
+}
+
+.cardScalable {
+  border-radius: 12px;
+  overflow: hidden;
+  transition: box-shadow 0.35s var(--ease);
+}
+
+.cardImageContainer,
+.cardOverlayContainer {
+  border-radius: 12px;
+}
+
+.cardImageContainer {
+  transition: transform 0.6s var(--ease), filter 0.35s var(--ease);
+}
+
+.cardBox:hover {
+  transform: translateY(-6px);
+  z-index: 5;
+}
+
+/* Heller Disney+-Rahmen mit Kupfer-Leuchten */
+.cardBox:hover .cardScalable {
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85), 0 14px 34px rgba(0, 0, 0, 0.6), 0 0 26px var(--copper-glow);
+}
+
+/* Bild zoomt innerhalb des Rahmens, wie bei Netflix */
+.cardBox:hover .cardImageContainer {
+  transform: scale(1.06);
+  filter: brightness(1.08);
+}
+
+.cardText {
+  color: var(--text);
+}
+
+.cardText-secondary {
+  color: var(--text-dim);
+}
+
+/* ---------- Fortschrittsbalken (Netflix-Rot) ---------- */
+.itemProgressBar {
+  background: rgba(255, 255, 255, 0.18) !important;
+  border-radius: 4px;
+  height: 4px;
+}
+
+.itemProgressBarForeground {
+  background: var(--netflix-red) !important;
+  border-radius: 4px;
+  box-shadow: 0 0 8px rgba(229, 9, 20, 0.6);
+}
+
+/* ---------- Buttons ---------- */
+.emby-button.button-submit,
+.emby-button.raised {
+  border-radius: 8px;
+  font-weight: 700;
+  transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+
+.emby-button.button-submit {
+  background: linear-gradient(135deg, var(--copper-light), var(--copper)) !important;
+  color: #1b0f06 !important;
+}
+
+.emby-button.button-submit:hover {
+  box-shadow: 0 0 22px var(--copper-glow);
+  transform: translateY(-1px);
+}
+
+/* Runde Aktionsbuttons auf der Detailseite */
+.detailButton {
+  border-radius: 50%;
+  transition: background 0.25s var(--ease), transform 0.2s var(--ease);
+}
+
+.detailButton:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Play-Button in Kupfer */
+.btnPlay.emby-button,
+.detailButton.btnPlay {
+  background: linear-gradient(135deg, var(--copper-light), var(--copper)) !important;
+  color: #1b0f06 !important;
+  border-radius: 10px;
+  font-weight: 700;
+}
+
+.btnPlay.emby-button:hover {
+  box-shadow: 0 0 22px var(--copper-glow);
+  transform: translateY(-1px);
+}
+
+/* ---------- Listen, Eingabefelder, Dialoge ---------- */
+.listItem {
+  transition: background 0.25s var(--ease);
+}
+
+.listItem:hover {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border-radius: 10px;
+}
+
+.emby-input,
+.emby-select,
+.emby-textarea {
+  background: var(--surface) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 8px;
+  color: var(--text) !important;
+  transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+
+.emby-input:focus,
+.emby-select:focus {
+  border-color: var(--copper) !important;
+  box-shadow: 0 0 0 3px var(--copper-glow);
+}
+
+.dialog,
+.formDialogContent {
+  background: var(--surface) !important;
+  border-radius: 16px;
+  color: var(--text);
+}
+
+/* ---------- Scrollbar ---------- */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 8px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--copper);
+}
+
+/* ==========================================================
+   Detailseite und Sammlungen
+   ========================================================== */
+
+.itemDetailPage,
+.itemDetailPage.page,
+.detailPageWrapperContainer,
+.detailPageContent {
+  background: transparent !important;
+}
+
+/* Hintergrundbild: leicht abgedunkelt, unten weich ausgeblendet */
+.itemBackdrop {
+  filter: brightness(0.8) saturate(1.1);
+}
+
+.itemBackdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(4, 7, 20, 0) 40%, var(--bg-deep) 100%);
+  pointer-events: none;
+}
+
+/* Titel-Logo (z. B. "Fantastic Beasts") mit weichem Schatten */
+.detailLogo {
+  filter: drop-shadow(0 6px 24px rgba(0, 0, 0, 0.65));
+}
+
+/* Glas-Band mit Titel */
+.detailRibbon {
+  background: color-mix(in srgb, var(--bg-mid) 55%, transparent) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top: 1px solid color-mix(in srgb, var(--copper-light) 28%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--copper-light) 12%, transparent);
+}
+
+/* Nur am Laptop/PC (Maus, breiter Bildschirm): Titel links, Buttons rechts, bündig mit dem Text darunter.
+   Auf Tablet und Fernseher bleibt Jellyfins eigenes Layout, damit der Titel nicht hinter dem Poster verschwindet. */
+@media (min-width: 1100px) and (pointer: fine) {
+.itemDetailPage .detailRibbon {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 1.5em;
+  height: auto !important;
+  min-height: 7.2em;
+  padding-top: 0.8em !important;
+  padding-bottom: 0.8em !important;
+}
+
+.itemDetailPage .detailPagePrimaryContainer .detailRibbon {
+  padding-left: 7.6vw !important;
+  padding-right: 4.2vw !important;
+  margin-left: 0 !important;
+}
+
+.itemDetailPage .detailRibbon .infoWrapper {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding-left: 0 !important;
+  text-align: left !important;
+  align-items: flex-start !important;
+}
+
+.itemDetailPage .detailRibbon .nameContainer,
+.itemDetailPage .detailRibbon .itemMiscInfo {
+  margin-left: 0 !important;
+  padding-left: 0 !important;
+  text-align: left !important;
+  justify-content: flex-start !important;
+}
+
+.itemDetailPage .mainDetailButtons {
+  flex: 0 0 auto !important;
+  margin: 0 !important;
+}
+}
+
+/* Tablet und Fernseher: Titelbereich linksbündig statt zentriert.
+   Der Abstand zum Poster bleibt Jellyfins eigener Wert. */
+.itemDetailPage .detailRibbon .infoWrapper,
+.itemDetailPage .detailRibbon .nameContainer {
+  text-align: left !important;
+  align-items: flex-start !important;
+}
+
+.itemDetailPage .detailRibbon .itemMiscInfo,
+.itemDetailPage .mainDetailButtons {
+  text-align: left !important;
+  justify-content: flex-start !important;
+}
+
+/* Tablet und Fernseher: Titelbereich beginnt rechts neben dem Poster.
+   Hochformat: Poster reicht bis ca. 25 % der Breite, Querformat bis ca. 22 %. */
+@media (max-width: 1099px), (pointer: coarse), (pointer: none) {
+  .itemDetailPage .detailPagePrimaryContainer .detailRibbon {
+    padding-left: 29vw !important;
+    padding-right: 4vw !important;
+  }
+}
+
+@media (orientation: landscape) and (max-width: 1099px),
+       (orientation: landscape) and (pointer: coarse),
+       (orientation: landscape) and (pointer: none) {
+  .itemDetailPage .detailPagePrimaryContainer .detailRibbon {
+    padding-left: 26vw !important;
+  }
+}
+
+/* Poster mit Kupfer-Glühen (ohne Hover-Bewegung) */
+.detailImageContainer .cardBox,
+.detailImageContainer .card,
+.detailImageContainer img {
+  border-radius: 16px !important;
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.65), 0 0 46px var(--copper-glow) !important;
+}
+
+.detailImageContainer .cardBox:hover {
+  transform: none;
+}
+
+.detailImageContainer .cardBox:hover .cardImageContainer {
+  transform: none;
+  filter: none;
+}
+
+/* Titel mit Kupfer-Verlauf und Akzentlinie */
+.itemDetailPage h1.itemName {
+  font-size: clamp(1.6rem, 2.4vw, 2.3rem);
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  background: linear-gradient(90deg, #ffffff 0%, var(--copper-light) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.itemDetailPage h1.itemName,
+.itemDetailPage h1.itemName bdi {
+  white-space: normal !important;
+  text-overflow: clip !important;
+  overflow: visible !important;
+}
+
+.itemDetailPage h1.itemName::after {
+  content: "";
+  display: block;
+  width: 64px;
+  height: 3px;
+  margin-top: 0.3em;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--copper-light), var(--copper));
+}
+
+.itemMiscInfo {
+  color: var(--text-dim);
+}
+
+/* Abschnittstitel auf Detailseiten */
+.itemDetailPage .sectionTitle {
+  font-weight: 800;
+  padding-left: 0.6em;
+  border-left: 3px solid var(--copper);
+}
+
+/* ==========================================================
+   Logo in der Kopfleiste
+   ========================================================== */
+.MuiAppBar-root .MuiButton-startIcon img {
+  content: var(--kk-logo);
+  max-height: 1.6em !important;
+  max-width: 1.6em !important;
+}
+
+/* ==========================================================
+   Bewegung reduzieren, falls im System gewünscht
+   ========================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .card {
+    animation: none;
+  }
+
+  .cardBox,
+  .cardImageContainer,
+  .emby-button,
+  .detailButton {
+    transition: none !important;
+  }
+
+  .cardBox:hover,
+  .cardBox:hover .cardImageContainer {
+    transform: none;
+  }
+}
+
+
+/* ==========================================================
+   Startseite
+   ========================================================== */
+
+/* ---------- Begrüßung ganz oben ---------- */
+.homeSectionsContainer::before {
+  content: "Welcome to " var(--kk-marke);
+  display: block;
+  padding: 0.9em 3.3% 0.1em;
+  font-size: clamp(1.8rem, 3.6vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  background: linear-gradient(90deg, #ffffff 0%, var(--copper-light) 70%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ---------- Reihen: sanftes Einblenden nacheinander ---------- */
+@keyframes kk-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.homeSectionsContainer > .verticalSection {
+  margin-bottom: 1.4em;
+  animation: kk-fade 0.7s var(--ease) both;
+}
+
+.homeSectionsContainer > .verticalSection:nth-child(2) { animation-delay: 0.08s; }
+.homeSectionsContainer > .verticalSection:nth-child(3) { animation-delay: 0.16s; }
+.homeSectionsContainer > .verticalSection:nth-child(4) { animation-delay: 0.24s; }
+.homeSectionsContainer > .verticalSection:nth-child(5) { animation-delay: 0.32s; }
+
+/* ---------- Reihen-Titel ---------- */
+.homeSectionsContainer .sectionTitle {
+  font-size: 1.45rem;
+  font-weight: 800;
+  padding-left: 0.6em;
+  border-left: 3px solid var(--copper);
+}
+
+/* ---------- Bibliotheks-Kacheln ("Meine Medien") ---------- */
+.defaultCardBackground1 {
+  background: linear-gradient(135deg, #8a4a1f 0%, #c87533 100%) !important;
+}
+
+.defaultCardBackground2 {
+  background: linear-gradient(135deg, #0d1433 0%, #1d3a7a 100%) !important;
+}
+
+.defaultCardBackground3 {
+  background: linear-gradient(135deg, #c87533 0%, #f3b886 100%) !important;
+}
+
+.defaultCardBackground4 {
+  background: linear-gradient(135deg, #131a3a 0%, #6a3a1a 100%) !important;
+}
+
+.defaultCardBackground5 {
+  background: linear-gradient(135deg, #1d3a7a 0%, #c87533 100%) !important;
+}
+
+.cardImageIcon {
+  color: rgba(255, 255, 255, 0.92);
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.35));
+}
+
+/* ---------- Waagerechte Reihen: Ränder weich ausblenden ---------- */
+.homeSectionsContainer .emby-scroller {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 2%, #000 96%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 2%, #000 96%, transparent 100%);
+}
+
+/* ---------- Bewegung reduzieren ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .homeSectionsContainer > .verticalSection {
+    animation: none;
+  }
+}
+
+
+/* ==========================================================
+   Extras: Videoplayer, Personen-Karten, Jahreszeiten
+   ========================================================== */
+
+/* ==========================================================
+   1. Kacheln folgen jetzt den Theme-Farben (für die Jahreszeiten)
+   ========================================================== */
+.defaultCardBackground1 {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--copper) 55%, #000), var(--copper)) !important;
+}
+
+.defaultCardBackground2 {
+  background: linear-gradient(135deg, var(--bg-mid), color-mix(in srgb, var(--copper) 35%, var(--bg-mid))) !important;
+}
+
+.defaultCardBackground3 {
+  background: linear-gradient(135deg, var(--copper), var(--copper-light)) !important;
+}
+
+.defaultCardBackground4 {
+  background: linear-gradient(135deg, var(--surface), color-mix(in srgb, var(--copper) 50%, #000)) !important;
+}
+
+.defaultCardBackground5 {
+  background: linear-gradient(135deg, var(--bg-mid), var(--copper)) !important;
+}
+
+/* ==========================================================
+   2. Videoplayer
+   ========================================================== */
+
+/* Untere Leiste: Verlauf statt harter Fläche */
+.videoOsdBottom {
+  background: linear-gradient(0deg, rgba(4, 7, 20, 0.94) 0%, rgba(4, 7, 20, 0.62) 55%, rgba(4, 7, 20, 0) 100%) !important;
+  padding-bottom: 0.6em;
+}
+
+/* Titel */
+.osdTitle {
+  font-size: clamp(1.1rem, 1.8vw, 1.6rem);
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.7);
+}
+
+/* Zeitangaben */
+.osdPositionText,
+.osdDurationText,
+.endsAtText {
+  font-variant-numeric: tabular-nums;
+  color: var(--text-dim);
+}
+
+/* Fortschrittsbalken: Netflix-Rot, wächst beim Darüberfahren */
+.osdControls .mdl-slider-background-flex-inner {
+  background: rgba(255, 255, 255, 0.18) !important;
+  border-radius: 4px;
+  transition: transform 0.2s var(--ease);
+}
+
+.osdControls .sliderContainer:hover .mdl-slider-background-flex-inner {
+  transform: scaleY(1.7);
+}
+
+.osdControls .mdl-slider-background-lower {
+  background: var(--netflix-red) !important;
+  border-radius: 4px;
+  box-shadow: 0 0 10px rgba(229, 9, 20, 0.55);
+}
+
+.osdControls .mdl-slider-background-upper {
+  background: rgba(255, 255, 255, 0.32) !important;
+  border-radius: 4px;
+}
+
+/* Reglerknopf */
+.osdControls .mdl-slider::-webkit-slider-thumb {
+  background: var(--netflix-red) !important;
+  box-shadow: 0 0 10px rgba(229, 9, 20, 0.6);
+}
+
+.osdControls .mdl-slider::-moz-range-thumb {
+  background: var(--netflix-red) !important;
+  box-shadow: 0 0 10px rgba(229, 9, 20, 0.6);
+}
+
+/* Zeit-Blase beim Darüberfahren */
+.sliderBubble {
+  background: color-mix(in srgb, var(--bg-mid) 92%, transparent) !important;
+  border: 1px solid color-mix(in srgb, var(--copper-light) 40%, transparent);
+  border-radius: 8px;
+  color: var(--text) !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* Steuerbuttons: rund, weiche Hover-Animation */
+.osdControls .buttons button {
+  border-radius: 50%;
+  transition: background 0.25s var(--ease), transform 0.2s var(--ease);
+}
+
+.osdControls .buttons button:hover {
+  background: rgba(255, 255, 255, 0.12);
+  transform: scale(1.1);
+}
+
+/* Pause/Play als Kupfer-Kreis */
+.osdControls .btnPause {
+  background: linear-gradient(135deg, var(--copper-light), var(--copper)) !important;
+  color: #1b0f06 !important;
+  box-shadow: 0 0 20px var(--copper-glow);
+}
+
+.osdControls .btnPause:hover {
+  background: linear-gradient(135deg, var(--copper-light), var(--copper)) !important;
+  transform: scale(1.12);
+}
+
+/* ==========================================================
+   3. Personen-Karten (Besetzung) als Kreise
+   ========================================================== */
+.personCard .cardScalable {
+  border-radius: 50%;
+}
+
+.personCard .cardPadder-overflowPortrait {
+  padding-bottom: 100% !important;
+}
+
+.personCard .cardImageContainer,
+.personCard .cardOverlayContainer {
+  border-radius: 50%;
+  background-position: 50% 20% !important;
+}
+
+.personCard .cardBox {
+  padding: 0.4em;
+}
+
+.personCard .cardText-first {
+  font-weight: 700;
+}
+
+.personCard .cardText-secondary {
+  font-size: 0.85em;
+}
+
+.personCard .cardBox:hover .cardScalable {
+  box-shadow: 0 0 0 3px var(--copper), 0 14px 34px rgba(0, 0, 0, 0.6), 0 0 28px var(--copper-glow);
+}
+
+/* ==========================================================
+   4. Jahreszeiten-Themen
+   foyer.js wählt das Thema automatisch nach Datum.
+   Fest einstellen: Dashboard > Plugins > Foyer.
+   Außerhalb der Themen gilt das normale Kupfer-Design.
+   ========================================================== */
+
+/* THEMA WINTER / WEIHNACHTEN: Eisblau, Rot und Gold, mit Schnee */
+:root[data-kk-zeit="winter"] {
+  --bg-deep: #050b1a;
+  --bg-mid: #0f2347;
+  --surface: #14284f;
+  --copper: #d9323a;
+  --copper-light: #ffd27a;
+  --copper-glow: rgba(217, 50, 58, 0.4);
+}
+
+@keyframes kk-snow {
+  to {
+    background-position: 0 200px;
+  }
+}
+
+:root[data-kk-zeit="winter"][data-kk-schnee="an"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.55;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px, #fff, transparent),
+    radial-gradient(2px 2px at 40px 70px, #fff, transparent),
+    radial-gradient(3px 3px at 90px 40px, #fff, transparent),
+    radial-gradient(2px 2px at 130px 80px, #fff, transparent),
+    radial-gradient(3px 3px at 160px 120px, #fff, transparent);
+  background-size: 200px 200px;
+  animation: kk-snow 14s linear infinite;
+}
+
+:root[data-kk-zeit="winter"][data-kk-schnee="an"] body:has(.videoPlayerContainer)::before {
+  display: none;
+}
+
+:root[data-kk-zeit="winter"][data-kk-schnee="an"] body:has(#videoOsdPage:not(.hide))::before {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-kk-zeit="winter"][data-kk-schnee="an"] body::before {
+    animation: none;
+  }
+}
+
+/* THEMA HALLOWEEN: Violett und Orange */
+:root[data-kk-zeit="halloween"] {
+  --bg-deep: #0a0514;
+  --bg-mid: #1a0f2e;
+  --surface: #22123a;
+  --copper: #ff7a1a;
+  --copper-light: #ffb066;
+  --copper-glow: rgba(255, 122, 26, 0.4);
+}
+
+/* THEMA FRÜHLING: Dunkles Grün und frisches Hellgrün */
+:root[data-kk-zeit="fruehling"] {
+  --bg-deep: #07120d;
+  --bg-mid: #10261c;
+  --surface: #14301f;
+  --copper: #4fbf7a;
+  --copper-light: #c8f0b0;
+  --copper-glow: rgba(79, 191, 122, 0.4);
+}
+
+/* THEMA SOMMER: Tiefes Meerblau und Sonnengelb */
+:root[data-kk-zeit="sommer"] {
+  --bg-deep: #041826;
+  --bg-mid: #0e3550;
+  --surface: #0f4466;
+  --copper: #ff9f1c;
+  --copper-light: #ffe08a;
+  --copper-glow: rgba(255, 159, 28, 0.4);
+}
+
+/* ---- Bewegung reduzieren (Player und Karten) ---- */
+@media (prefers-reduced-motion: reduce) {
+  .osdControls .buttons button,
+  .osdControls .mdl-slider-background-flex-inner {
+    transition: none !important;
+  }
+}
+
+
+/* ==========================================================
+   Login-Seite
+   ========================================================== */
+
+@keyframes kk-login-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Hintergrund mit sanftem Leuchten oben */
+#loginPage {
+  background: radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--copper) 24%, var(--bg-mid)) 0%, var(--bg-deep) 62%) !important;
+}
+
+/* Eigenes Logo statt Jellyfin-Symbol */
+#loginPage .imgLogoIcon {
+  content: var(--kk-logo);
+  width: 96px !important;
+  height: 96px !important;
+  max-width: 96px !important;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 30px var(--copper-glow));
+}
+
+/* Glas-Karte um das Anmeldeformular */
+#loginPage .manualLoginForm,
+#loginPage .visualLoginForm {
+  max-width: 26em;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 1.6em 1.6em 1.2em;
+  background: color-mix(in srgb, var(--bg-mid) 55%, transparent);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  border: 1px solid color-mix(in srgb, var(--copper-light) 28%, transparent);
+  border-radius: 20px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 60px var(--copper-glow);
+  animation: kk-login-in 0.7s var(--ease) both;
+}
+
+/* Schriftzug über den Eingabefeldern */
+#loginPage .manualLoginForm::before {
+  content: var(--kk-marke);
+  display: block;
+  margin-bottom: 0.5em;
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  background: linear-gradient(90deg, #ffffff 0%, var(--copper-light) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Anmelden-Button über die ganze Breite */
+#loginPage .button-submit {
+  width: 100%;
+  padding: 0.9em 1em;
+  font-size: 1.05rem;
+}
+
+/* Nebenlinks dezent */
+#loginPage .btnForgotPassword,
+#loginPage .btnQuick,
+#loginPage .btnManual,
+#loginPage .btnCancel,
+#loginPage .btnSelectServer {
+  color: var(--text-dim);
+  transition: color 0.25s var(--ease);
+}
+
+#loginPage .btnForgotPassword:hover,
+#loginPage .btnQuick:hover,
+#loginPage .btnManual:hover,
+#loginPage .btnCancel:hover,
+#loginPage .btnSelectServer:hover {
+  color: var(--copper-light);
+}
+
+/* Hinweistext */
+#loginPage .loginDisclaimerContainer,
+#loginPage .loginDisclaimer {
+  color: var(--text-dim);
+  font-size: 0.85em;
+}
+
+/* Profilauswahl: runde Avatare */
+#loginPage .card .cardScalable,
+#loginPage .card .cardImageContainer {
+  border-radius: 50%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #loginPage .manualLoginForm,
+  #loginPage .visualLoginForm {
+    animation: none;
+  }
+}
+:root[data-kk-sprache="de"] .homeSectionsContainer::before {
+  content: "Willkommen bei " var(--kk-marke);
+}

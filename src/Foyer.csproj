@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <Version>1.3.0.0</Version>
+    <AssemblyName>Foyer</AssemblyName>
+    <RootNamespace>Foyer</RootNamespace>
+    <DebugType>none</DebugType>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <ProjectReference Include="../werkzeuge/schnittstellen/controller/MediaBrowser.Controller.csproj" Private="false" />
+    <EmbeddedResource Include="foyer.js;design.css;funktionen.css;einstellungen.html" LogicalName="Foyer.%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

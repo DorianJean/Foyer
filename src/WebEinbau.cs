@@ -9,7 +9,7 @@ using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Logging;
 
-namespace KupferKino;
+namespace Foyer;
 
 /// <summary>
 /// Hängt Script und CSS beim Ausliefern an Jellyfins Startseite an.
@@ -17,11 +17,12 @@ namespace KupferKino;
 /// </summary>
 public class WebEinbau : IStartupFilter
 {
-    private const string Ordner = "/web/kupferkino/";
+    private const string Ordner = "/web/foyer/";
     private static readonly JsonSerializerOptions _json = new() { PropertyNamingPolicy = JsonNamingPolicy.CamelCase };
-    private static readonly byte[] _script = Lade("KupferKino.kupferkino.js");
-    private static readonly byte[] _css = Lade("KupferKino.kupferkino.css");
-    private static readonly string _stand = Convert.ToHexString(SHA256.HashData([.. _script, .. _css]))[..12];
+    private static readonly byte[] _script = Lade("Foyer.foyer.js");
+    private static readonly byte[] _design = Lade("Foyer.design.css");
+    private static readonly byte[] _funktionen = Lade("Foyer.funktionen.css");
+    private static readonly string _stand = Kennung([.. _script, .. _design, .. _funktionen]);
     private readonly ILogger<WebEinbau> _logger;
 
     public WebEinbau(ILogger<WebEinbau> logger) => _logger = logger;
@@ -31,6 +32,16 @@ public class WebEinbau : IStartupFilter
         app.Use(Bearbeite);
         next(app);
     };
+
+    private static PluginConfiguration Werte => Plugin.Instance?.Configuration ?? new PluginConfiguration();
+
+    private static string Kennung(byte[] inhalt) => Convert.ToHexString(SHA256.HashData(inhalt))[..12];
+
+    private static void Typ(HttpContext context, string typ, bool dauerhaft)
+    {
+        context.Response.ContentType = typ + "; charset=utf-8";
+        context.Response.Headers.CacheControl = dauerhaft ? "public, max-age=31536000, immutable" : "no-store";
+    }
 
     private static byte[] Lade(string name)
     {
@@ -72,21 +83,28 @@ public class WebEinbau : IStartupFilter
         byte[] inhalt;
         switch (name)
         {
-            case "kupferkino.js":
-                context.Response.ContentType = "text/javascript; charset=utf-8";
-                context.Response.Headers.CacheControl = "public, max-age=31536000, immutable";
+            case "foyer.js":
+                Typ(context, "text/javascript", true);
                 inhalt = _script;
                 break;
-            case "kupferkino.css":
-                context.Response.ContentType = "text/css; charset=utf-8";
-                context.Response.Headers.CacheControl = "public, max-age=31536000, immutable";
-                inhalt = _css;
+            case "design.css":
+                Typ(context, "text/css", true);
+                inhalt = _design;
+                break;
+            case "funktionen.css":
+                Typ(context, "text/css", true);
+                inhalt = _funktionen;
+                break;
+            case "farben.css":
+                // Die Adresse enthält eine Kennung des Inhalts, siehe Ergaenze
+                Typ(context, "text/css", true);
+                inhalt = Encoding.UTF8.GetBytes(Farben.Css(Werte));
                 break;
             case "einstellungen.js":
-                context.Response.ContentType = "text/javascript; charset=utf-8";
-                context.Response.Headers.CacheControl = "no-store";
-                var werte = Plugin.Instance?.Configuration ?? new PluginConfiguration();
-                inhalt = Encoding.UTF8.GetBytes("window.KupferKinoEinstellungen=" + JsonSerializer.Serialize(werte, _json) + ";");
+                Typ(context, "text/javascript", false);
+                var knoten = JsonSerializer.SerializeToNode(Werte, _json)!.AsObject();
+                knoten.Remove("logo"); // steckt schon in farben.css
+                inhalt = Encoding.UTF8.GetBytes("window.FoyerEinstellungen=" + knoten.ToJsonString() + ";");
                 break;
             default:
                 context.Response.StatusCode = StatusCodes.Status404NotFound;
@@ -125,7 +143,7 @@ public class WebEinbau : IStartupFilter
             var neu = Ergaenze(Encoding.UTF8.GetString(inhalt));
             if (neu is null)
             {
-                _logger.LogWarning("KupferKino konnte die Startseite nicht ergänzen, sie bleibt unverändert.");
+                _logger.LogWarning("Foyer konnte die Startseite nicht ergänzen, sie bleibt unverändert.");
             }
             else
             {
@@ -155,9 +173,13 @@ public class WebEinbau : IStartupFilter
         }
 
         // Das CSS steht im body, damit es nach Jellyfins eigenen Stilen gilt
-        var zusatz = $"<link rel=\"stylesheet\" href=\"kupferkino/kupferkino.css?v={_stand}\">"
-            + "<script defer src=\"kupferkino/einstellungen.js\"></script>"
-            + $"<script defer src=\"kupferkino/kupferkino.js?v={_stand}\"></script>";
+        var werte = Werte;
+        var farben = Kennung(Encoding.UTF8.GetBytes(Farben.Css(werte)));
+        var zusatz = (werte.Design ? $"<link rel=\"stylesheet\" href=\"foyer/design.css?v={_stand}\">" : string.Empty)
+            + $"<link rel=\"stylesheet\" href=\"foyer/farben.css?v={farben}\">"
+            + $"<link rel=\"stylesheet\" href=\"foyer/funktionen.css?v={_stand}\">"
+            + "<script defer src=\"foyer/einstellungen.js\"></script>"
+            + $"<script defer src=\"foyer/foyer.js?v={_stand}\"></script>";
         return html.Insert(ende, zusatz);
     }
 }

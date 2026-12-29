@@ -1,13 +1,34 @@
 <!DOCTYPE html>
 <html lang="de">
-<head><title>KupferKino</title></head>
+<head><title>Foyer</title></head>
 <body>
-<div id="KupferKinoSeite" data-role="page" class="page type-interior pluginConfigurationPage" data-require="emby-input,emby-button,emby-select,emby-checkbox,emby-textarea">
+<div id="FoyerSeite" data-role="page" class="page type-interior pluginConfigurationPage" data-require="emby-input,emby-button,emby-select,emby-checkbox,emby-textarea">
   <div data-role="content">
     <div class="content-primary">
-      <form id="KupferKinoFormular">
-        <h1>KupferKino</h1>
+      <form id="FoyerFormular">
+        <h1>Foyer</h1>
         <p>Nach dem Speichern die Jellyfin-Seite neu laden, auf dem Tablet die App neu öffnen.</p>
+
+        <h2>Dein Kino</h2>
+        <div class="inputContainer">
+          <input is="emby-input" type="text" maxlength="40" data-wert="Name" label="Name deines Kinos">
+          <div class="fieldDescription">Erscheint im Intro und bei der Anmeldung. Leer lassen für den Namen des Servers.</div>
+        </div>
+        <div class="inputContainer">
+          <span>Logo</span>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:1em;margin-top:.5em">
+            <img id="FoyerLogo" alt="" style="width:5em;height:5em;object-fit:contain">
+            <input type="file" id="FoyerLogoDatei" accept="image/png,image/jpeg,image/webp,image/svg+xml" aria-label="Logo">
+            <button is="emby-button" type="button" id="FoyerLogoWeg" class="raised"><span>Mitgeliefertes Logo verwenden</span></button>
+          </div>
+        </div>
+        <div class="selectContainer">
+          <select is="emby-select" data-wert="Sprache" label="Sprache">
+            <option value="auto">Wie Jellyfin</option>
+            <option value="de">Deutsch</option>
+            <option value="en">English</option>
+          </select>
+        </div>
 
         <h2>Banner</h2>
         <div class="inputContainer"><input is="emby-input" type="number" min="1" max="20" required data-wert="Anzahl" label="Titel im Banner"></div>
@@ -17,16 +38,34 @@
         <label class="emby-checkbox-label"><input is="emby-checkbox" type="checkbox" data-wert="Ueberraschung"><span>Knopf „Überrasch mich“</span></label>
 
         <h2>Aussehen</h2>
+        <label class="emby-checkbox-label"><input is="emby-checkbox" type="checkbox" data-wert="Design"><span>Foyer-Design verwenden (aus: nur die Funktionen)</span></label>
         <div class="selectContainer">
-          <select is="emby-select" data-wert="Jahreszeit" label="Design">
-            <option value="auto">Automatisch nach Datum</option>
+          <select is="emby-select" data-wert="Farbschema" label="Farben">
             <option value="kupfer">Kupfer</option>
+            <option value="ozean">Ozean</option>
+            <option value="smaragd">Smaragd</option>
+            <option value="violett">Violett</option>
+            <option value="rubin">Rubin</option>
+            <option value="eigene">Eigene Farben</option>
+          </select>
+        </div>
+        <div id="FoyerFarben" style="display:flex;flex-wrap:wrap;gap:1.5em;margin-bottom:1.5em">
+          <label><span>Akzent</span><br><input type="color" data-wert="Akzent" style="width:5em;height:3em"></label>
+          <label><span>Heller Akzent</span><br><input type="color" data-wert="AkzentHell" style="width:5em;height:3em"></label>
+          <label><span>Hintergrund</span><br><input type="color" data-wert="Hintergrund" style="width:5em;height:3em"></label>
+        </div>
+        <div class="selectContainer">
+          <select is="emby-select" data-wert="Jahreszeit" label="Jahreszeiten-Design">
+            <option value="auto">Automatisch nach Datum</option>
+            <option value="kupfer">Aus, immer die Farben von oben</option>
             <option value="winter">Winter</option>
             <option value="fruehling">Frühling</option>
             <option value="sommer">Sommer</option>
             <option value="halloween">Halloween</option>
           </select>
         </div>
+        <label class="emby-checkbox-label"><input is="emby-checkbox" type="checkbox" data-wert="Schnee"><span>Schnee im Winter-Design</span></label>
+        <label class="emby-checkbox-label"><input is="emby-checkbox" type="checkbox" data-wert="KopfLinks"><span>Bibliotheks-Links in der Kopfleiste zeigen</span></label>
         <label class="emby-checkbox-label"><input is="emby-checkbox" type="checkbox" data-wert="Intro"><span>Kino-Intro</span></label>
         <label class="emby-checkbox-label"><input is="emby-checkbox" type="checkbox" data-wert="IntroTon"><span>Intro mit Ton</span></label>
         <div class="inputContainer"><input is="emby-input" type="number" min="0" max="90" required data-wert="NeuTage" label="Abzeichen „NEU“ für so viele Tage (0 = aus)"></div>
@@ -34,7 +73,7 @@
 
         <h2>Welten</h2>
         <div class="inputContainer">
-          <textarea is="emby-textarea" id="KupferKinoWelten" rows="5" class="emby-textarea" style="width:100%;box-sizing:border-box" label="Eine Welt pro Zeile"></textarea>
+          <textarea is="emby-textarea" id="FoyerWelten" rows="5" class="emby-textarea" style="width:100%;box-sizing:border-box" label="Eine Welt pro Zeile"></textarea>
           <div class="fieldDescription">Name | Suchtexte mit Komma | Farbe. Beispiel: Star Wars | Star Wars, Mandalorian | #ffe81f</div>
         </div>
         <label class="emby-checkbox-label"><input is="emby-checkbox" type="checkbox" data-wert="Sammlungen"><span>Jellyfin-Sammlungen automatisch als Welt zeigen</span></label>
@@ -52,7 +91,7 @@
         <label class="emby-checkbox-label"><input is="emby-checkbox" type="checkbox" data-wert="KuerzlichHinzugefuegt"><span>Jellyfins „Kürzlich hinzugefügt“ zeigen</span></label>
         <div class="inputContainer"><input is="emby-input" type="number" min="0" max="20" required data-wert="GenreReihen" label="Anzahl Genre-Reihen (0 = aus)"></div>
         <div class="inputContainer">
-          <input is="emby-input" type="text" id="KupferKinoGenres" label="Bestimmte Genres, mit Komma getrennt">
+          <input is="emby-input" type="text" id="FoyerGenres" label="Bestimmte Genres, mit Komma getrennt">
           <div class="fieldDescription">Leer lassen für eure häufigsten Genres.</div>
         </div>
 
@@ -68,10 +107,137 @@
   <script>
     (function () {
       var ID = '6f3c1c52-7d0b-4f0e-9a43-2b8e5f6c7a10';
-      var seite = document.querySelector('#KupferKinoSeite');
-      var formular = seite.querySelector('#KupferKinoFormular');
-      var welten = seite.querySelector('#KupferKinoWelten');
-      var genres = seite.querySelector('#KupferKinoGenres');
+      var seite = document.querySelector('#FoyerSeite');
+      var formular = seite.querySelector('#FoyerFormular');
+      var welten = seite.querySelector('#FoyerWelten');
+      var genres = seite.querySelector('#FoyerGenres');
+
+      var logo = seite.querySelector('#FoyerLogo');
+      var logoDatei = seite.querySelector('#FoyerLogoDatei');
+      var farben = seite.querySelector('#FoyerFarben');
+      var schema = seite.querySelector('[data-wert="Farbschema"]');
+      var neuesLogo = null; // null = unveraendert, '' = mitgeliefertes
+
+      // Seite auf Deutsch geschrieben, sonst uebersetzen
+      var EN = {
+              "Banner": "Banner",
+              "Titel im Banner": "Titles in the banner",
+              "Davon angefangene Titel zuerst (0 = aus)": "Started titles shown first (0 = off)",
+              "Sekunden pro Titel": "Seconds per title",
+              "Filme hinter der Profilauswahl zeigen": "Show movies behind the profile selection",
+              "Knopf „Überrasch mich“": "“Surprise me” button",
+              "Aussehen": "Appearance",
+              "Kino-Intro": "Cinema intro",
+              "Intro mit Ton": "Intro with sound",
+              "Abzeichen „NEU“ für so viele Tage (0 = aus)": "“NEW” badge for this many days (0 = off)",
+              "Abzeichen „4K“": "“4K” badge",
+              "Welten": "Worlds",
+              "Eine Welt pro Zeile": "One world per line",
+              "Name | Suchtexte mit Komma | Farbe. Beispiel: Star Wars | Star Wars, Mandalorian | #ffe81f": "Name | search terms separated by commas | color. Example: Star Wars | Star Wars, Mandalorian | #ffe81f",
+              "Jellyfin-Sammlungen automatisch als Welt zeigen": "Show Jellyfin collections as worlds automatically",
+              "Reihen auf der Startseite": "Rows on the home screen",
+              "Weil du … gesehen hast": "Because you watched …",
+              "Noch nicht gesehen": "Not watched yet",
+              "Serien für dich": "Shows for you",
+              "Familienvideos wiederentdecken": "Rediscover home videos",
+              "Top bewertet": "Top rated",
+              "Musik für dich": "Music for you",
+              "Kurzer Abend? Filme bis 100 Minuten": "Short on time? Movies under 100 minutes",
+              "Filme aus einem Jahrzehnt": "Movies from one decade",
+              "Nochmal ansehen": "Watch again",
+              "Jellyfins „Kürzlich hinzugefügt“ zeigen": "Show Jellyfin’s “Recently added”",
+              "Anzahl Genre-Reihen (0 = aus)": "Number of genre rows (0 = off)",
+              "Bestimmte Genres, mit Komma getrennt": "Specific genres, separated by commas",
+              "Leer lassen für eure häufigsten Genres.": "Leave empty for your most common genres.",
+              "Film-Quiz": "Movie quiz",
+              "Film-Quiz anzeigen": "Show the movie quiz",
+              "Fragen pro Spiel": "Questions per game",
+              "Sekunden, bis das Bild scharf ist": "Seconds until the picture is sharp",
+              "Speichern": "Save",
+              "Nach dem Speichern die Jellyfin-Seite neu laden, auf dem Tablet die App neu öffnen.": "After saving, reload the Jellyfin page or reopen the app.",
+              "Automatisch nach Datum": "Automatic by date",
+              "Winter": "Winter",
+              "Frühling": "Spring",
+              "Sommer": "Summer",
+              "Halloween": "Halloween",
+              "Foyer-Design verwenden (aus: nur die Funktionen)": "Use the Foyer design (off: features only)",
+              "Farben": "Colors",
+              "Kupfer": "Copper",
+              "Ozean": "Ocean",
+              "Smaragd": "Emerald",
+              "Violett": "Violet",
+              "Rubin": "Ruby",
+              "Eigene Farben": "Custom colors",
+              "Akzent": "Accent",
+              "Heller Akzent": "Light accent",
+              "Hintergrund": "Background",
+              "Jahreszeiten-Design": "Seasonal design",
+              "Aus, immer die Farben von oben": "Off, always use the colors above",
+              "Schnee im Winter-Design": "Snow in the winter design",
+              "Bibliotheks-Links in der Kopfleiste zeigen": "Show library links in the header",
+              "Dein Kino": "Your cinema",
+              "Name deines Kinos": "Name of your cinema",
+              "Erscheint im Intro und bei der Anmeldung. Leer lassen für den Namen des Servers.": "Shown in the intro and on the sign-in page. Leave empty to use the server name.",
+              "Mitgeliefertes Logo verwenden": "Use the built-in logo",
+              "Sprache": "Language",
+              "Wie Jellyfin": "Same as Jellyfin"
+      };
+      var ENGLISCH = {
+        gespeichert: 'Saving did not work.', bild: 'This image could not be read.'
+      };
+      var deutsch = (document.documentElement.lang || navigator.language || '').toLowerCase().indexOf('de') === 0;
+      if (!deutsch) {
+        var lauf = document.createTreeWalker(formular, NodeFilter.SHOW_TEXT);
+        while (lauf.nextNode()) {
+          var alt = lauf.currentNode.nodeValue.trim();
+          if (EN[alt]) lauf.currentNode.nodeValue = EN[alt];
+        }
+        formular.querySelectorAll('[label]').forEach(function (f) {
+          var neu = EN[f.getAttribute('label')];
+          if (!neu) return;
+          f.setAttribute('label', neu);
+          if (f.label) f.label(neu);
+        });
+      }
+
+      function zeigeLogo(adresse) {
+        logo.src = adresse || '';
+        logo.style.display = adresse ? '' : 'none';
+      }
+
+      function zeigeFarben() {
+        farben.style.display = schema.value === 'eigene' ? 'flex' : 'none';
+      }
+      schema.addEventListener('change', zeigeFarben);
+
+      // Auf hoechstens 256 Pixel verkleinern, damit die Startseite schnell bleibt
+      logoDatei.addEventListener('change', function () {
+        var datei = logoDatei.files[0];
+        if (!datei) return;
+        var adresse = URL.createObjectURL(datei);
+        var bild = new Image();
+        bild.onload = function () {
+          var b = bild.naturalWidth || 256, h = bild.naturalHeight || 256;
+          var faktor = Math.min(1, 256 / Math.max(b, h));
+          var flaeche = document.createElement('canvas');
+          flaeche.width = Math.max(1, Math.round(b * faktor));
+          flaeche.height = Math.max(1, Math.round(h * faktor));
+          flaeche.getContext('2d').drawImage(bild, 0, 0, flaeche.width, flaeche.height);
+          neuesLogo = flaeche.toDataURL('image/png');
+          zeigeLogo(neuesLogo);
+          URL.revokeObjectURL(adresse);
+        };
+        bild.onerror = function () {
+          URL.revokeObjectURL(adresse);
+          Dashboard.alert(deutsch ? 'Dieses Bild konnte nicht gelesen werden.' : ENGLISCH.bild);
+        };
+        bild.src = adresse;
+      });
+      seite.querySelector('#FoyerLogoWeg').addEventListener('click', function () {
+        neuesLogo = '';
+        logoDatei.value = '';
+        zeigeLogo('');
+      });
 
       function teile(text) {
         return text.split(',').map(function (t) { return t.trim(); }).filter(Boolean);
@@ -93,6 +259,9 @@
             if (feld.type === 'checkbox') feld.checked = Boolean(ziel[name]);
             else feld.value = ziel[name];
           });
+          neuesLogo = null;
+          zeigeLogo(werte.Logo);
+          zeigeFarben();
           welten.value = (werte.Welten || []).map(function (w) {
             return [w.Name, (w.Suche || []).join(', '), w.Farbe].join(' | ');
           }).join('\n');
@@ -108,6 +277,7 @@
             if (feld.type === 'checkbox') ziel[name] = feld.checked;
             else ziel[name] = feld.type === 'number' ? Number(feld.value) : feld.value;
           });
+          if (neuesLogo !== null) werte.Logo = neuesLogo;
           werte.Welten = welten.value.split('\n').map(function (zeile) {
             var t = zeile.split('|').map(function (x) { return x.trim(); });
             if (!t[0]) return null;
@@ -120,7 +290,7 @@
           Dashboard.processPluginConfigurationUpdateResult(ergebnis);
         }, function () {
           Dashboard.hideLoadingMsg();
-          Dashboard.alert('Speichern hat nicht geklappt.');
+          Dashboard.alert(deutsch ? 'Speichern hat nicht geklappt.' : ENGLISCH.gespeichert);
         });
         return false;
       });

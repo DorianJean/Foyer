@@ -1,0 +1,951 @@
+/* ==========================================================
+   Foyer – Banner, Profilauswahl und Genre-Reihen
+   Gehört zu foyer.js. Ohne das Script bleibt die Startseite
+   wie bisher, und die Profilauswahl zeigt den normalen Hintergrund.
+   ========================================================== */
+
+/* ---------- Gemeinsam: Bildebenen und Filmtitel ---------- */
+.kk-bild {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: 50% 20%;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+
+.kk-bild.kk-an {
+  opacity: 1;
+}
+
+.kk-name {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(1.8rem, 4vw, 3.4rem);
+  font-weight: 800;
+  line-height: 1.08;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.7);
+}
+
+.kk-name img {
+  display: block;
+  max-width: min(26rem, 70vw);
+  max-height: 9rem;
+  object-fit: contain;
+  object-position: left bottom;
+  filter: drop-shadow(0 6px 24px rgba(0, 0, 0, 0.65));
+}
+
+/* ---------- Banner auf der Startseite ---------- */
+.kk-banner {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  height: clamp(22rem, 62vh, 44rem);
+  margin: 0 3.3% 1.6em;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+}
+
+/* Abdunklung, damit der Text auf jedem Bild lesbar bleibt */
+.kk-banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(4, 7, 20, 0.88) 0%, rgba(4, 7, 20, 0.45) 45%, rgba(4, 7, 20, 0) 75%),
+    linear-gradient(0deg, rgba(4, 7, 20, 0.8) 0%, rgba(4, 7, 20, 0) 50%);
+}
+
+.kk-inhalt {
+  position: relative;
+  z-index: 1;
+  max-width: 48rem;
+  padding: 2.2rem 2.4rem;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.kk-bereit .kk-inhalt {
+  opacity: 1;
+}
+
+.kk-infos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3em 1.1em;
+  margin-top: 0.9em;
+  color: var(--copper-light);
+  font-weight: 600;
+}
+
+.kk-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  max-width: 34rem;
+  margin: 0.7em 0 0;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.kk-banner .kk-knoepfe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8em;
+  margin-top: 1.3em;
+}
+
+.kk-knopf {
+  min-height: 48px;
+  padding: 0 1.6em;
+  border: 0;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.kk-knopf[hidden] {
+  display: none;
+}
+
+.kk-start {
+  background: #fff;
+  color: #0b0f1f;
+}
+
+.kk-mehr {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+.kk-start:hover {
+  background: var(--copper-light);
+}
+
+.kk-mehr:hover {
+  background: rgba(255, 255, 255, 0.32);
+}
+
+.kk-knopf:focus-visible,
+.kk-punkt:focus-visible {
+  outline: 3px solid var(--copper-light);
+  outline-offset: 2px;
+}
+
+.kk-punkte {
+  position: absolute;
+  z-index: 1;
+  right: 1.4rem;
+  bottom: 1.4rem;
+  display: flex;
+}
+
+/* Kleine Punkte mit großer Tippfläche */
+.kk-punkt {
+  width: 28px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.5) 0 4px, transparent 5px);
+}
+
+.kk-punkt[aria-current="true"] {
+  background: radial-gradient(circle, var(--copper-light) 0 6px, transparent 7px);
+}
+
+/* Mit Banner braucht es die Begrüßungszeile nicht mehr */
+.kk-banner ~ .homeSectionsContainer::before {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .kk-banner {
+    height: 32rem;
+    border-radius: 14px;
+  }
+
+  .kk-inhalt {
+    padding: 1.4rem 1.2rem 3.4rem;
+  }
+
+  .kk-punkte {
+    right: auto;
+    left: 0.6rem;
+    bottom: 0.5rem;
+  }
+}
+
+/* ---------- Profilauswahl wie bei Netflix ---------- */
+.kk-login-buehne {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.kk-login-buehne::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, var(--bg-deep) 0%, var(--bg-deep) 18%, rgba(4, 7, 20, 0.6) 48%, rgba(4, 7, 20, 0.1) 100%);
+}
+
+#loginPage .kk-name {
+  margin: 0 auto 1.6rem;
+  text-align: center;
+}
+
+#loginPage .kk-name img {
+  margin: 0 auto;
+  max-height: min(8rem, 18vh);
+  object-position: center bottom;
+}
+
+#loginPage > .padded-bottom-page {
+  position: relative;
+  z-index: 1;
+}
+
+/* Profile unten statt in der Glas-Karte */
+#loginPage.kk-login-film:has(.visualLoginForm:not(.hide)) {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+#loginPage.kk-login-film:has(.visualLoginForm:not(.hide)) > .padded-bottom-page {
+  margin-top: auto !important;
+  margin-bottom: 0 !important;
+  padding-bottom: 1.5rem !important;
+}
+
+#loginPage .visualLoginForm {
+  max-width: none;
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+#loginPage .visualLoginForm h1 {
+  margin: 0 0 0.6em !important;
+  font-size: 0;
+}
+
+#loginPage .visualLoginForm h1::after {
+  content: "Who's watching?";
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--text-dim);
+}
+
+#loginPage #divUsers {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+#loginPage #divUsers .card {
+  width: 9.5rem !important;
+}
+
+#loginPage #divUsers .cardScalable,
+#loginPage #divUsers .cardImageContainer {
+  border-radius: 18px;
+}
+
+#loginPage #divUsers .cardText {
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Nebenaktionen als kleine Textlinks in einer Reihe */
+#loginPage .readOnlyContent {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: none;
+  margin: 0.6rem auto 0 !important;
+}
+
+#loginPage .readOnlyContent .emby-button {
+  width: auto;
+  margin: 0;
+  background: none !important;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+@media (max-width: 600px) {
+  #loginPage #divUsers .card {
+    width: 7.5rem !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kk-bild,
+  .kk-inhalt {
+    transition: none;
+  }
+}
+
+/* ---------- "Überrasch mich" ---------- */
+.kk-zufall {
+  display: contents;
+}
+
+.kk-knopf:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+/* ---------- Genre-Reihen ---------- */
+.kk-reihen {
+  padding-bottom: 2em;
+}
+
+.kk-reihe {
+  margin: 0 0 1.6em;
+}
+
+.kk-reihenkopf {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 3.3%;
+}
+
+.kk-reihenkopf .sectionTitle {
+  margin: 0.4em 0;
+  padding-left: 0.6em;
+  border-left: 3px solid var(--copper);
+  font-size: 1.45rem;
+  font-weight: 800;
+}
+
+.kk-pfeile {
+  display: none;
+}
+
+.kk-pfeil {
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--text);
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.kk-pfeil:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+@media (hover: hover) {
+  .kk-pfeile {
+    display: flex;
+  }
+}
+
+.kk-reihe .kk-karten {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 1rem;
+  overflow-x: auto;
+  padding: 0.7rem 3.3%;
+  scroll-padding: 0 3.3%;
+  scrollbar-width: none;
+}
+
+.kk-reihe .kk-karten::-webkit-scrollbar {
+  display: none;
+}
+
+.kk-karte {
+  flex: 0 0 clamp(7.5rem, 13vw, 11.5rem);
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+}
+
+.kk-karte img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: 12px;
+  background: var(--surface);
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+
+.kk-karte span {
+  display: block;
+  overflow: hidden;
+  margin-top: 0.6em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (hover: hover) {
+  .kk-karte:hover img {
+    transform: translateY(-4px);
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85), 0 14px 34px rgba(0, 0, 0, 0.6), 0 0 26px var(--copper-glow);
+  }
+}
+
+.kk-karte:focus-visible,
+.kk-pfeil:focus-visible {
+  outline: 3px solid var(--copper-light);
+  outline-offset: 3px;
+  border-radius: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kk-karte img {
+    transition: none;
+  }
+}
+
+/* ---------- Kino-Intro ---------- */
+@keyframes kk-intro-logo {
+  0% { opacity: 0; transform: scale(0.55); }
+  30% { opacity: 1; transform: scale(1.06); }
+  45%, 100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes kk-intro-text {
+  0%, 25% { opacity: 0; letter-spacing: 0.35em; }
+  70%, 100% { opacity: 1; letter-spacing: 0.02em; }
+}
+
+.kk-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.6rem;
+  background: radial-gradient(circle at 50% 45%, var(--bg-mid) 0%, #02030a 62%);
+  transition: opacity 0.45s ease;
+}
+
+.kk-intro-ende {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.kk-intro-logo {
+  width: clamp(8rem, 22vmin, 13rem);
+  aspect-ratio: 1;
+  background: var(--kk-logo) center / contain no-repeat;
+  filter: drop-shadow(0 0 50px var(--copper-glow));
+  animation: kk-intro-logo 2s var(--ease) both;
+}
+
+.kk-intro-text {
+  color: var(--copper-light);
+  font-size: clamp(2.2rem, 7vmin, 4.2rem);
+  font-weight: 800;
+  white-space: nowrap;
+  animation: kk-intro-text 2s var(--ease) both;
+}
+
+/* ---------- Film-Quiz ---------- */
+.kk-quiz {
+  box-sizing: border-box;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 1rem clamp(1rem, 4vw, 3rem);
+  border: 0;
+  background: var(--bg-deep);
+  color: var(--text);
+}
+
+.kk-quiz[open] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.kk-quiz > * {
+  width: 100%;
+  max-width: 64rem;
+}
+
+.kk-quiz-kopf {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-weight: 700;
+}
+
+.kk-quiz-punkte {
+  margin-left: auto;
+  color: var(--copper-light);
+  font-variant-numeric: tabular-nums;
+}
+
+.kk-quiz-rahmen {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.kk-quiz-bild {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.12);
+  filter: blur(55px);
+}
+
+.kk-quiz-bild:not([src]) {
+  visibility: hidden;
+}
+
+.kk-quiz-laeuft .kk-quiz-bild {
+  filter: blur(0);
+  transition: filter var(--kk-dauer) cubic-bezier(0.3, 0.2, 0.6, 1);
+}
+
+.kk-quiz-scharf .kk-quiz-bild {
+  filter: none;
+  transform: none;
+  transition: filter 0.4s ease, transform 0.4s ease;
+}
+
+.kk-quiz-balken {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 6px;
+  background: var(--copper-light);
+  transform-origin: left;
+}
+
+.kk-quiz-laeuft .kk-quiz-balken {
+  transform: scaleX(0);
+  transition: transform var(--kk-dauer) linear;
+}
+
+.kk-quiz-scharf .kk-quiz-balken {
+  visibility: hidden;
+}
+
+.kk-quiz-meldung {
+  margin: 0;
+  text-align: center;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.kk-quiz-antworten {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+}
+
+.kk-quiz-antworten .kk-knopf {
+  min-height: 56px;
+  padding: 0.5em 1em;
+}
+
+.kk-quiz-antworten .kk-knopf:disabled {
+  cursor: default;
+}
+
+.kk-quiz-antworten .kk-richtig {
+  background: #1f8a4c;
+  opacity: 1;
+}
+
+.kk-quiz-antworten .kk-falsch {
+  background: #a3262c;
+  opacity: 1;
+}
+
+.kk-quiz-weiter {
+  grid-column: 1 / -1;
+}
+
+.kk-quiz-ende {
+  justify-content: center;
+}
+
+.kk-quiz-ende .kk-quiz-rahmen {
+  display: none;
+}
+
+.kk-quiz-ende .kk-quiz-kopf {
+  position: absolute;
+  top: 1rem;
+  width: calc(100% - 2 * clamp(1rem, 4vw, 3rem));
+}
+
+.kk-quiz-ende .kk-quiz-kopf .kk-knopf {
+  margin-left: auto;
+}
+
+.kk-quiz-meldung strong {
+  display: block;
+  margin-bottom: 0.2em;
+  color: var(--copper-light);
+  font-size: clamp(2.6rem, 9vw, 5rem);
+}
+
+.kk-quiz-ende .kk-quiz-antworten {
+  max-width: 34rem;
+  margin-top: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kk-intro-logo,
+  .kk-intro-text {
+    animation: none;
+  }
+}
+
+/* ---------- Andere Kartenformen ---------- */
+.kk-quer .kk-karte {
+  flex-basis: clamp(12rem, 22vw, 19rem);
+}
+
+.kk-quer .kk-karte img {
+  aspect-ratio: 16 / 9;
+}
+
+.kk-quadrat .kk-karte img {
+  aspect-ratio: 1;
+}
+
+/* ---------- Banner: Fortschritt bei angefangenen Titeln ---------- */
+.kk-fortschritt {
+  height: 5px;
+  max-width: 24rem;
+  margin-top: 0.9em;
+  border-radius: 3px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.kk-fortschritt[hidden] {
+  display: none;
+}
+
+.kk-fortschritt > div {
+  height: 100%;
+  background: var(--netflix-red);
+}
+
+/* ---------- Welten ---------- */
+.kk-welten {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(11rem, 24rem);
+  gap: 1rem;
+  margin: 0 0 1.2em;
+  padding: 0.5rem 3.3%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.kk-welten::-webkit-scrollbar {
+  display: none;
+}
+
+.kk-welt {
+  --kk-welt: var(--copper-light);
+  position: relative;
+  height: clamp(6.5rem, 12vw, 9.5rem);
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--surface), var(--bg-mid));
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.14);
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+  transition: transform 0.3s var(--ease);
+}
+
+.kk-welt img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease);
+}
+
+/* Abdunklung und Rahmen liegen ueber dem Bild */
+.kk-welt::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(0deg, rgba(4, 7, 20, 0.88) 0%, rgba(4, 7, 20, 0.15) 75%);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.14);
+  transition: box-shadow 0.3s var(--ease);
+}
+
+.kk-welt span {
+  position: absolute;
+  z-index: 1;
+  left: 1rem;
+  right: 1rem;
+  bottom: 0.8rem;
+  overflow: hidden;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+@media (hover: hover) {
+  .kk-welt:hover {
+    transform: translateY(-4px);
+  }
+
+  .kk-welt:hover img {
+    transform: scale(1.06);
+  }
+
+  .kk-welt:hover::after {
+    box-shadow: inset 0 0 0 3px var(--kk-welt);
+  }
+}
+
+.kk-welt:focus-visible {
+  outline: 3px solid var(--copper-light);
+  outline-offset: 2px;
+}
+
+.kk-weltseite {
+  --kk-welt: var(--copper-light);
+  box-sizing: border-box;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: clamp(6rem, 24vh, 14rem) 4vw 3rem;
+  border: 0;
+  overflow-y: auto;
+  background: var(--bg-deep);
+  color: var(--text);
+}
+
+.kk-welt-hintergrund {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 75vh;
+  background-size: cover;
+  background-position: 50% 20%;
+}
+
+.kk-welt-hintergrund::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(0deg, var(--bg-deep) 0%, rgba(4, 7, 20, 0.2) 70%),
+    linear-gradient(90deg, rgba(4, 7, 20, 0.85) 0%, rgba(4, 7, 20, 0) 65%);
+}
+
+.kk-welt-zu {
+  position: fixed;
+  z-index: 2;
+  top: 1rem;
+  right: 4vw;
+  background: rgba(4, 7, 20, 0.7);
+}
+
+.kk-welt-kopf,
+.kk-weltseite .kk-gitter {
+  position: relative;
+  z-index: 1;
+}
+
+.kk-welt-stand {
+  margin: 0.6em 0 0;
+  color: var(--kk-welt);
+  font-weight: 700;
+}
+
+.kk-weltseite .kk-fortschritt > div {
+  background: var(--kk-welt);
+}
+
+.kk-weltseite .kk-knoepfe {
+  display: flex;
+  margin-top: 1.3em;
+}
+
+.kk-weltseite .kk-gitter {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(clamp(6.5rem, 14vw, 11.5rem), 1fr));
+  gap: 1.4rem 1rem;
+  margin-top: 2.4rem;
+}
+
+.kk-gesehen {
+  position: relative;
+}
+
+.kk-gesehen img {
+  opacity: 0.55;
+}
+
+.kk-gesehen::before {
+  content: "✓";
+  position: absolute;
+  z-index: 1;
+  top: 0.5rem;
+  right: 0.5rem;
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 50%;
+  background: var(--kk-welt);
+  color: #0b0f1f;
+  font-weight: 800;
+  line-height: 1.7rem;
+}
+
+/* ---------- Abzeichen "NEU" und "4K" ---------- */
+.kk-karte {
+  position: relative;
+}
+
+.card[data-kk-neu] .cardScalable::before,
+.card[data-kk4k] .cardScalable::after,
+.kk-karte[data-kk-neu]::before,
+.kk-karte[data-kk4k]::after {
+  position: absolute;
+  z-index: 2;
+  top: 0.5rem;
+  left: 0.5rem;
+  right: auto;
+  width: auto;
+  height: auto;
+  padding: 0.25em 0.55em;
+  border-radius: 6px;
+  pointer-events: none;
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.card[data-kk-neu] .cardScalable::before,
+.kk-karte[data-kk-neu]::before {
+  content: "NEW";
+  background: var(--netflix-red);
+  color: #fff;
+}
+
+.card[data-kk-neu="folge"] .cardScalable::before,
+.kk-karte[data-kk-neu="folge"]::before {
+  content: "NEW EPISODE";
+}
+
+.card[data-kk4k] .cardScalable::after,
+.kk-karte[data-kk4k]::after {
+  content: "4K";
+  background: rgba(4, 7, 20, 0.85);
+  color: #fff;
+}
+
+/* Beide Abzeichen: untereinander */
+.card[data-kk-neu][data-kk4k] .cardScalable::after,
+.kk-karte[data-kk-neu][data-kk4k]::after {
+  top: 2.1rem;
+}
+
+/* ---------- Quiz-Bestenliste ---------- */
+.kk-bestenliste {
+  width: min(24rem, 100%);
+  margin: 1.2rem auto 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: platz;
+  font-size: 1.05rem;
+}
+
+.kk-bestenliste li {
+  counter-increment: platz;
+  display: flex;
+  gap: 0.8em;
+  padding: 0.5em 0.2em;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.kk-bestenliste li::before {
+  content: counter(platz) ".";
+  color: var(--copper-light);
+}
+
+.kk-bestenliste li span:last-child {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Platzhalter, bis eine Reihe in Sicht kommt ---------- */
+.kk-reihe .kk-karten.kk-leer {
+  box-sizing: border-box;
+  height: calc(clamp(7.5rem, 13vw, 11.5rem) * 1.5 + 3.6rem);
+}
+
+.kk-reihe .kk-karten.kk-quer.kk-leer {
+  height: calc(clamp(12rem, 22vw, 19rem) * 0.5625 + 3.6rem);
+}
+
+.kk-reihe .kk-karten.kk-quadrat.kk-leer {
+  height: calc(clamp(7.5rem, 13vw, 11.5rem) + 3.6rem);
+}
+
+/* ---------- Deutsche Texte ---------- */
+:root[data-kk-sprache="de"] #loginPage .visualLoginForm h1::after {
+  content: "Profil wählen";
+}
+
+:root[data-kk-sprache="de"] .card[data-kk-neu] .cardScalable::before,
+:root[data-kk-sprache="de"] .kk-karte[data-kk-neu]::before {
+  content: "NEU";
+}
+
+:root[data-kk-sprache="de"] .card[data-kk-neu="folge"] .cardScalable::before,
+:root[data-kk-sprache="de"] .kk-karte[data-kk-neu="folge"]::before {
+  content: "NEUE FOLGE";
+}

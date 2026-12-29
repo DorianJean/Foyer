@@ -1,11 +1,36 @@
 using System;
 using MediaBrowser.Model.Plugins;
 
-namespace KupferKino;
+namespace Foyer;
 
-/// <summary>Einstellungen. Die Namen entsprechen denen in kupferkino.js (dort klein geschrieben).</summary>
+/// <summary>Einstellungen. Die Namen entsprechen denen in foyer.js (dort klein geschrieben).</summary>
 public class PluginConfiguration : BasePluginConfiguration
 {
+    /// <summary>Name in Intro und Anmeldung. Leer: Name des Servers.</summary>
+    public string Name { get; set; } = string.Empty;
+
+    /// <summary>auto, de oder en.</summary>
+    public string Sprache { get; set; } = "auto";
+
+    /// <summary>Eigenes Logo als data-Adresse. Leer: mitgeliefertes Logo.</summary>
+    public string Logo { get; set; } = string.Empty;
+
+    /// <summary>Das ganze Design. Aus: nur die Funktionen, Jellyfins Aussehen bleibt.</summary>
+    public bool Design { get; set; } = true;
+
+    /// <summary>kupfer, ozean, smaragd, violett, rubin oder eigene.</summary>
+    public string Farbschema { get; set; } = "kupfer";
+
+    public string Akzent { get; set; } = "#c87533";
+
+    public string AkzentHell { get; set; } = "#f3b886";
+
+    public string Hintergrund { get; set; } = "#040714";
+
+    public bool KopfLinks { get; set; }
+
+    public bool Schnee { get; set; } = true;
+
     public int Anzahl { get; set; } = 6;
 
     public int Weiterschauen { get; set; } = 2;
@@ -40,12 +65,7 @@ public class PluginConfiguration : BasePluginConfiguration
 
     public bool Sammlungen { get; set; } = true;
 
-    // Arrays statt Listen: beim Einlesen ersetzen sie die Vorgabe, statt sie zu verdoppeln
-    public Welt[] Welten { get; set; } =
-    [
-        new() { Name = "Harry Potter", Suche = ["Harry Potter", "Phantastische Tierwesen"], Farbe = "#d9a441" },
-        new() { Name = "Ninjago", Suche = ["Ninjago"], Farbe = "#4fc35a" }
-    ];
+    public Welt[] Welten { get; set; } = Array.Empty<Welt>();
 
     public string Jahreszeit { get; set; } = "auto";
 }
