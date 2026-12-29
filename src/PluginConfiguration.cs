@@ -9,7 +9,7 @@ public class PluginConfiguration : BasePluginConfiguration
     /// <summary>Name in Intro und Anmeldung. Leer: Name des Servers.</summary>
     public string Name { get; set; } = string.Empty;
 
-    /// <summary>auto, de oder en.</summary>
+    /// <summary>auto, de, en, fr oder es.</summary>
     public string Sprache { get; set; } = "auto";
 
     /// <summary>Eigenes Logo als data-Adresse. Leer: mitgeliefertes Logo.</summary>
@@ -18,14 +18,14 @@ public class PluginConfiguration : BasePluginConfiguration
     /// <summary>Das ganze Design. Aus: nur die Funktionen, Jellyfins Aussehen bleibt.</summary>
     public bool Design { get; set; } = true;
 
-    /// <summary>kupfer, ozean, smaragd, violett, rubin oder eigene.</summary>
-    public string Farbschema { get; set; } = "kupfer";
+    /// <summary>foyer, kupfer, ozean, smaragd, violett, rubin oder eigene.</summary>
+    public string Farbschema { get; set; } = "foyer";
 
-    public string Akzent { get; set; } = "#c87533";
+    public string Akzent { get; set; } = "#d9a441";
 
-    public string AkzentHell { get; set; } = "#f3b886";
+    public string AkzentHell { get; set; } = "#f6e0b0";
 
-    public string Hintergrund { get; set; } = "#040714";
+    public string Hintergrund { get; set; } = "#0b0a10";
 
     public bool KopfLinks { get; set; }
 
@@ -36,6 +36,14 @@ public class PluginConfiguration : BasePluginConfiguration
     public int Weiterschauen { get; set; } = 2;
 
     public int Sekunden { get; set; } = 9;
+
+    /// <summary>Trailer im Banner, nur Dateien vom eigenen Server.</summary>
+    public bool Trailer { get; set; } = true;
+
+    /// <summary>Kennungen der Kinderprofile. Gehen nie an nicht angemeldete Geräte.</summary>
+    public string[] Kinderprofile { get; set; } = Array.Empty<string>();
+
+    public int KinderAlter { get; set; } = 6;
 
     public bool LoginHintergrund { get; set; } = true;
 
@@ -64,6 +72,9 @@ public class PluginConfiguration : BasePluginConfiguration
     public string[] Genres { get; set; } = Array.Empty<string>();
 
     public bool Sammlungen { get; set; } = true;
+
+    /// <summary>Sammelalbum mit Stickern für gesehene Titel.</summary>
+    public bool Album { get; set; } = true;
 
     public Welt[] Welten { get; set; } = Array.Empty<Welt>();
 

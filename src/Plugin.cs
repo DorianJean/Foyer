@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using MediaBrowser.Common.Configuration;
 using MediaBrowser.Common.Plugins;
 using MediaBrowser.Controller;
@@ -30,21 +31,49 @@ public class Plugin : BasePlugin<PluginConfiguration>, IHasWebPages
 
     public override Guid Id => Guid.Parse("6f3c1c52-7d0b-4f0e-9a43-2b8e5f6c7a10");
 
-    // Bis Version 1.2 hieß das Plugin KupferKino. Dessen Einstellungen gelten weiter.
+    // Frühere Fassungen speicherten unter anderem Namen und kannten nur ein Farbschema.
+    // Beides wird einmalig übernommen, damit ein Server nach dem Aktualisieren aussieht wie vorher.
     private void UebernimmAlteEinstellungen(IApplicationPaths pfade)
     {
         try
         {
-            var alt = Path.Combine(pfade.PluginConfigurationsPath, "KupferKino.xml");
-            if (File.Exists(alt) && !File.Exists(ConfigurationFilePath))
+            var quelle = ConfigurationFilePath;
+            if (!File.Exists(quelle))
             {
-                File.Copy(alt, ConfigurationFilePath);
+                quelle = Directory.Exists(pfade.PluginConfigurationsPath)
+                    ? Directory.EnumerateFiles(pfade.PluginConfigurationsPath, "*.xml").FirstOrDefault(IstFruehereFassung)
+                    : null;
             }
+
+            if (quelle is null)
+            {
+                return;
+            }
+
+            var inhalt = File.ReadAllText(quelle);
+            if (!inhalt.Contains("<Farbschema>", StringComparison.Ordinal))
+            {
+                inhalt = inhalt.Replace("</PluginConfiguration>", "  <Farbschema>kupfer</Farbschema>\n</PluginConfiguration>", StringComparison.Ordinal);
+            }
+            else if (quelle == ConfigurationFilePath)
+            {
+                return;
+            }
+
+            File.WriteAllText(ConfigurationFilePath, inhalt);
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException)
         {
             // Dann beginnt Foyer mit den Vorgaben
         }
+    }
+
+    private static bool IstFruehereFassung(string datei)
+    {
+        var inhalt = File.ReadAllText(datei);
+        return inhalt.Contains("<LoginHintergrund>", StringComparison.Ordinal)
+            && inhalt.Contains("<QuizSekunden>", StringComparison.Ordinal)
+            && inhalt.Contains("<WeilGesehen>", StringComparison.Ordinal);
     }
 
     public IEnumerable<PluginPageInfo> GetPages()

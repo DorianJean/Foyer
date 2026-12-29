@@ -13,8 +13,8 @@ permissions:
 concurrency: veroeffentlichen
 
 env:
-  # Fester Stand von Jellyfin, gegen den gebaut wird
-  JELLYFIN_STAND: 8d9b2e8f7a75476ef4a9830960d8a38991f7144a
+  # Fester Stand von Jellyfin, gegen den gebaut wird (älteste unterstützte Version)
+  JELLYFIN_STAND: 83d0d0e7f76e23e2e085c8ff67d28b772d35967d # Version 12.4
 
 jobs:
   bauen:

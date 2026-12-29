@@ -1,5 +1,7 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
+using System.IO.Compression;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
@@ -23,6 +25,15 @@ public class WebEinbau : IStartupFilter
     private static readonly byte[] _design = Lade("Foyer.design.css");
     private static readonly byte[] _funktionen = Lade("Foyer.funktionen.css");
     private static readonly string _stand = Kennung([.. _script, .. _design, .. _funktionen]);
+
+    // Einmal beim Start gepackt, danach kostet jeder Abruf nichts mehr
+    private static readonly Dictionary<string, byte[]> _gepackt = new()
+    {
+        ["foyer.js"] = Packe(_script),
+        ["design.css"] = Packe(_design),
+        ["funktionen.css"] = Packe(_funktionen)
+    };
+
     private readonly ILogger<WebEinbau> _logger;
 
     public WebEinbau(ILogger<WebEinbau> logger) => _logger = logger;
@@ -34,6 +45,17 @@ public class WebEinbau : IStartupFilter
     };
 
     private static PluginConfiguration Werte => Plugin.Instance?.Configuration ?? new PluginConfiguration();
+
+    private static byte[] Packe(byte[] inhalt)
+    {
+        using var ziel = new MemoryStream();
+        using (var gzip = new GZipStream(ziel, CompressionLevel.SmallestSize))
+        {
+            gzip.Write(inhalt);
+        }
+
+        return ziel.ToArray();
+    }
 
     private static string Kennung(byte[] inhalt) => Convert.ToHexString(SHA256.HashData(inhalt))[..12];
 
@@ -104,11 +126,21 @@ public class WebEinbau : IStartupFilter
                 Typ(context, "text/javascript", false);
                 var knoten = JsonSerializer.SerializeToNode(Werte, _json)!.AsObject();
                 knoten.Remove("logo"); // steckt schon in farben.css
+                knoten.Remove("kinderprofile"); // diese Datei ist ohne Anmeldung lesbar
+                knoten.Remove("kinderAlter");
                 inhalt = Encoding.UTF8.GetBytes("window.FoyerEinstellungen=" + knoten.ToJsonString() + ";");
                 break;
             default:
                 context.Response.StatusCode = StatusCodes.Status404NotFound;
                 return;
+        }
+
+        context.Response.Headers.Vary = "Accept-Encoding";
+        if (_gepackt.TryGetValue(name, out var gepackt)
+            && context.Request.Headers.AcceptEncoding.ToString().Contains("gzip", StringComparison.OrdinalIgnoreCase))
+        {
+            context.Response.Headers.ContentEncoding = "gzip";
+            inhalt = gepackt;
         }
 
         context.Response.ContentLength = inhalt.Length;
@@ -164,8 +196,6 @@ public class WebEinbau : IStartupFilter
 
     internal static string? Ergaenze(string html)
     {
-        // Rest des früheren Einbaus per Terminal-Befehl
-        html = html.Replace("<script defer src=\"kupferkino.js\"></script>", string.Empty, StringComparison.Ordinal);
         var ende = html.LastIndexOf("</body>", StringComparison.OrdinalIgnoreCase);
         if (ende < 0)
         {

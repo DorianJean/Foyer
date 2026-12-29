@@ -27,6 +27,8 @@
             <option value="auto">Wie Jellyfin</option>
             <option value="de">Deutsch</option>
             <option value="en">English</option>
+            <option value="fr">Français</option>
+            <option value="es">Español</option>
           </select>
         </div>
 
@@ -34,6 +36,7 @@
         <div class="inputContainer"><input is="emby-input" type="number" min="1" max="20" required data-wert="Anzahl" label="Titel im Banner"></div>
         <div class="inputContainer"><input is="emby-input" type="number" min="0" max="5" required data-wert="Weiterschauen" label="Davon angefangene Titel zuerst (0 = aus)"></div>
         <div class="inputContainer"><input is="emby-input" type="number" min="3" max="60" required data-wert="Sekunden" label="Sekunden pro Titel"></div>
+        <label class="emby-checkbox-label"><input is="emby-checkbox" type="checkbox" data-wert="Trailer"><span>Trailer im Banner abspielen (nur Trailer-Dateien auf deinem Server)</span></label>
         <label class="emby-checkbox-label"><input is="emby-checkbox" type="checkbox" data-wert="LoginHintergrund"><span>Filme hinter der Profilauswahl zeigen</span></label>
         <label class="emby-checkbox-label"><input is="emby-checkbox" type="checkbox" data-wert="Ueberraschung"><span>Knopf „Überrasch mich“</span></label>
 
@@ -41,6 +44,7 @@
         <label class="emby-checkbox-label"><input is="emby-checkbox" type="checkbox" data-wert="Design"><span>Foyer-Design verwenden (aus: nur die Funktionen)</span></label>
         <div class="selectContainer">
           <select is="emby-select" data-wert="Farbschema" label="Farben">
+            <option value="foyer">Foyer (Gold)</option>
             <option value="kupfer">Kupfer</option>
             <option value="ozean">Ozean</option>
             <option value="smaragd">Smaragd</option>
@@ -57,12 +61,24 @@
         <div class="selectContainer">
           <select is="emby-select" data-wert="Jahreszeit" label="Jahreszeiten-Design">
             <option value="auto">Automatisch nach Datum</option>
-            <option value="kupfer">Aus, immer die Farben von oben</option>
+            <option value="normal">Aus, immer die Farben von oben</option>
             <option value="winter">Winter</option>
             <option value="fruehling">Frühling</option>
             <option value="sommer">Sommer</option>
             <option value="halloween">Halloween</option>
           </select>
+        </div>
+        <h3>Vorschau</h3>
+        <div id="FoyerVorschau" aria-hidden="true" style="position:relative;overflow:hidden;border-radius:16px;padding:1em 1.4em 1.4em;margin-bottom:1.5em;min-height:15em;display:flex;flex-direction:column;border:1px solid rgba(255,255,255,.14);color:#f3f5fb;background:radial-gradient(ellipse at 70% 0%,var(--v-mitte),var(--v-grund) 70%)">
+          <div style="display:flex;align-items:center;gap:.6em;font-weight:700"><img data-v="logo" alt="" style="width:2em;height:2em;object-fit:contain"><span data-v="name"></span></div>
+          <div style="margin-top:auto;font-size:2em;font-weight:800">Dein nächster Film</div>
+          <div style="color:var(--v-hell);font-weight:600;margin:.3em 0">2026 &nbsp; 104 Min.</div>
+          <div style="height:5px;max-width:16em;border-radius:3px;background:rgba(255,255,255,.25)"><div style="width:40%;height:100%;border-radius:3px;background:#e50914"></div></div>
+          <div style="display:flex;flex-wrap:wrap;gap:.6em;margin-top:1em;font-weight:700">
+            <span style="padding:.6em 1.2em;border-radius:10px;background:#fff;color:#0b0f1f">Abspielen</span>
+            <span style="padding:.6em 1.2em;border-radius:10px;background:rgba(255,255,255,.2)">Mehr Infos</span>
+            <span style="padding:.6em 1.2em;border-radius:10px;background:linear-gradient(135deg,var(--v-hell),var(--v-akzent));color:#1b0f06">Foyer</span>
+          </div>
         </div>
         <label class="emby-checkbox-label"><input is="emby-checkbox" type="checkbox" data-wert="Schnee"><span>Schnee im Winter-Design</span></label>
         <label class="emby-checkbox-label"><input is="emby-checkbox" type="checkbox" data-wert="KopfLinks"><span>Bibliotheks-Links in der Kopfleiste zeigen</span></label>
@@ -77,6 +93,14 @@
           <div class="fieldDescription">Name | Suchtexte mit Komma | Farbe. Beispiel: Star Wars | Star Wars, Mandalorian | #ffe81f</div>
         </div>
         <label class="emby-checkbox-label"><input is="emby-checkbox" type="checkbox" data-wert="Sammlungen"><span>Jellyfin-Sammlungen automatisch als Welt zeigen</span></label>
+
+        <label class="emby-checkbox-label"><input is="emby-checkbox" type="checkbox" data-wert="Album"><span>Sammelalbum: Sticker für gesehene Filme und Serien</span></label>
+
+        <h2>Kinderprofile</h2>
+        <p>Größere Kacheln, weniger Text, keine Trailer. Foyer schlägt nur Titel mit passender Altersfreigabe vor, auch im Quiz.</p>
+        <div id="FoyerKinder"></div>
+        <div class="inputContainer"><input is="emby-input" type="number" min="0" max="17" required data-wert="KinderAlter" label="Altersfreigabe bis"></div>
+        <div class="fieldDescription">Das ist keine Sperre: Suche und Bibliotheken zeigen weiterhin alles. Stelle den Jugendschutz zusätzlich in Jellyfin unter Benutzer ein.</div>
 
         <h2>Reihen auf der Startseite</h2>
         <label class="emby-checkbox-label"><input is="emby-checkbox" type="checkbox" data-wert="Vorschlaege.WeilGesehen"><span>Weil du … gesehen hast</span></label>
@@ -100,6 +124,16 @@
         <div class="inputContainer"><input is="emby-input" type="number" min="1" max="50" required data-wert="QuizRunden" label="Fragen pro Spiel"></div>
         <div class="inputContainer"><input is="emby-input" type="number" min="5" max="120" required data-wert="QuizSekunden" label="Sekunden, bis das Bild scharf ist"></div>
 
+        <h2>Teilen und sichern</h2>
+        <div style="display:flex;flex-wrap:wrap;gap:.8em;align-items:center">
+          <button is="emby-button" type="button" id="FoyerExportDesign" class="raised"><span>Design exportieren</span></button>
+          <button is="emby-button" type="button" id="FoyerExportAlles" class="raised"><span>Alles exportieren</span></button>
+          <button is="emby-button" type="button" id="FoyerImport" class="raised"><span>Datei importieren</span></button>
+          <input type="file" id="FoyerImportDatei" accept=".json,application/json" hidden>
+        </div>
+        <div class="fieldDescription">„Design“ enthält Farben, Logo und Jahreszeiten, aber nicht den Namen deines Kinos. Nach dem Importieren noch speichern.</div>
+        <p id="FoyerMeldung" role="status"></p>
+
         <button is="emby-button" type="submit" class="raised button-submit block"><span>Speichern</span></button>
       </form>
     </div>
@@ -116,89 +150,106 @@
       var logoDatei = seite.querySelector('#FoyerLogoDatei');
       var farben = seite.querySelector('#FoyerFarben');
       var schema = seite.querySelector('[data-wert="Farbschema"]');
-      var neuesLogo = null; // null = unveraendert, '' = mitgeliefertes
 
-      // Seite auf Deutsch geschrieben, sonst uebersetzen
-      var EN = {
-              "Banner": "Banner",
-              "Titel im Banner": "Titles in the banner",
-              "Davon angefangene Titel zuerst (0 = aus)": "Started titles shown first (0 = off)",
-              "Sekunden pro Titel": "Seconds per title",
-              "Filme hinter der Profilauswahl zeigen": "Show movies behind the profile selection",
-              "Knopf „Überrasch mich“": "“Surprise me” button",
-              "Aussehen": "Appearance",
-              "Kino-Intro": "Cinema intro",
-              "Intro mit Ton": "Intro with sound",
-              "Abzeichen „NEU“ für so viele Tage (0 = aus)": "“NEW” badge for this many days (0 = off)",
-              "Abzeichen „4K“": "“4K” badge",
-              "Welten": "Worlds",
-              "Eine Welt pro Zeile": "One world per line",
-              "Name | Suchtexte mit Komma | Farbe. Beispiel: Star Wars | Star Wars, Mandalorian | #ffe81f": "Name | search terms separated by commas | color. Example: Star Wars | Star Wars, Mandalorian | #ffe81f",
-              "Jellyfin-Sammlungen automatisch als Welt zeigen": "Show Jellyfin collections as worlds automatically",
-              "Reihen auf der Startseite": "Rows on the home screen",
-              "Weil du … gesehen hast": "Because you watched …",
-              "Noch nicht gesehen": "Not watched yet",
-              "Serien für dich": "Shows for you",
-              "Familienvideos wiederentdecken": "Rediscover home videos",
-              "Top bewertet": "Top rated",
-              "Musik für dich": "Music for you",
-              "Kurzer Abend? Filme bis 100 Minuten": "Short on time? Movies under 100 minutes",
-              "Filme aus einem Jahrzehnt": "Movies from one decade",
-              "Nochmal ansehen": "Watch again",
-              "Jellyfins „Kürzlich hinzugefügt“ zeigen": "Show Jellyfin’s “Recently added”",
-              "Anzahl Genre-Reihen (0 = aus)": "Number of genre rows (0 = off)",
-              "Bestimmte Genres, mit Komma getrennt": "Specific genres, separated by commas",
-              "Leer lassen für eure häufigsten Genres.": "Leave empty for your most common genres.",
-              "Film-Quiz": "Movie quiz",
-              "Film-Quiz anzeigen": "Show the movie quiz",
-              "Fragen pro Spiel": "Questions per game",
-              "Sekunden, bis das Bild scharf ist": "Seconds until the picture is sharp",
-              "Speichern": "Save",
-              "Nach dem Speichern die Jellyfin-Seite neu laden, auf dem Tablet die App neu öffnen.": "After saving, reload the Jellyfin page or reopen the app.",
-              "Automatisch nach Datum": "Automatic by date",
-              "Winter": "Winter",
-              "Frühling": "Spring",
-              "Sommer": "Summer",
-              "Halloween": "Halloween",
-              "Foyer-Design verwenden (aus: nur die Funktionen)": "Use the Foyer design (off: features only)",
-              "Farben": "Colors",
-              "Kupfer": "Copper",
-              "Ozean": "Ocean",
-              "Smaragd": "Emerald",
-              "Violett": "Violet",
-              "Rubin": "Ruby",
-              "Eigene Farben": "Custom colors",
-              "Akzent": "Accent",
-              "Heller Akzent": "Light accent",
-              "Hintergrund": "Background",
-              "Jahreszeiten-Design": "Seasonal design",
-              "Aus, immer die Farben von oben": "Off, always use the colors above",
-              "Schnee im Winter-Design": "Snow in the winter design",
-              "Bibliotheks-Links in der Kopfleiste zeigen": "Show library links in the header",
-              "Dein Kino": "Your cinema",
-              "Name deines Kinos": "Name of your cinema",
-              "Erscheint im Intro und bei der Anmeldung. Leer lassen für den Namen des Servers.": "Shown in the intro and on the sign-in page. Leave empty to use the server name.",
-              "Mitgeliefertes Logo verwenden": "Use the built-in logo",
-              "Sprache": "Language",
-              "Wie Jellyfin": "Same as Jellyfin"
+      // Die Seite ist auf Deutsch geschrieben und wird bei Bedarf übersetzt
+      var UEBERSETZT = { // Deutsch: [Englisch, Französisch, Spanisch]
+        "Sammelalbum: Sticker für gesehene Filme und Serien": ["Sticker album: stickers for watched movies and shows", "Album de vignettes pour les films et séries vus", "Álbum de cromos de películas y series vistas"],
+        "Trailer im Banner abspielen (nur Trailer-Dateien auf deinem Server)": ["Play trailers in the banner (only trailer files on your server)", "Lire les bandes-annonces dans la bannière (uniquement les fichiers de ton serveur)", "Reproducir tráileres en el banner (solo archivos de tu servidor)"],
+        "Kinderprofile": ["Kids profiles", "Profils enfants", "Perfiles infantiles"],
+        "Größere Kacheln, weniger Text, keine Trailer. Foyer schlägt nur Titel mit passender Altersfreigabe vor, auch im Quiz.": ["Larger tiles, less text, no trailers. Foyer only suggests titles with a suitable age rating, also in the quiz.", "Tuiles plus grandes, moins de texte, pas de bandes-annonces. Foyer ne propose que des titres dont la classification convient, y compris dans le quiz.", "Mosaicos más grandes, menos texto y sin tráileres. Foyer solo sugiere títulos con una clasificación adecuada, también en el quiz."],
+        "Altersfreigabe bis": ["Age rating up to", "Classification jusqu’à", "Clasificación hasta"],
+        "Das ist keine Sperre: Suche und Bibliotheken zeigen weiterhin alles. Stelle den Jugendschutz zusätzlich in Jellyfin unter Benutzer ein.": ["This is not a lock: search and libraries still show everything. Also set up parental control in Jellyfin under Users.", "Ce n’est pas un verrou : la recherche et les médiathèques montrent toujours tout. Configure aussi le contrôle parental de Jellyfin dans Utilisateurs.", "Esto no es un bloqueo: la búsqueda y las bibliotecas siguen mostrando todo. Configura también el control parental de Jellyfin en Usuarios."],
+        "Banner": ["Banner", "Bannière", "Banner"],
+        "Titel im Banner": ["Titles in the banner", "Titres dans la bannière", "Títulos en el banner"],
+        "Davon angefangene Titel zuerst (0 = aus)": ["Started titles shown first (0 = off)", "Titres commencés affichés en premier (0 = désactivé)", "Títulos empezados que aparecen primero (0 = no)"],
+        "Sekunden pro Titel": ["Seconds per title", "Secondes par titre", "Segundos por título"],
+        "Filme hinter der Profilauswahl zeigen": ["Show movies behind the profile selection", "Afficher des films derrière le choix du profil", "Mostrar películas detrás de la selección de perfil"],
+        "Knopf „Überrasch mich“": ["“Surprise me” button", "Bouton « Surprends-moi »", "Botón «Sorpréndeme»"],
+        "Aussehen": ["Appearance", "Apparence", "Apariencia"],
+        "Kino-Intro": ["Cinema intro", "Intro cinéma", "Intro de cine"],
+        "Intro mit Ton": ["Intro with sound", "Intro avec son", "Intro con sonido"],
+        "Abzeichen „NEU“ für so viele Tage (0 = aus)": ["“NEW” badge for this many days (0 = off)", "Badge « NOUVEAU » pendant ce nombre de jours (0 = désactivé)", "Etiqueta «NUEVO» durante estos días (0 = no)"],
+        "Abzeichen „4K“": ["“4K” badge", "Badge « 4K »", "Etiqueta «4K»"],
+        "Welten": ["Worlds", "Univers", "Mundos"],
+        "Eine Welt pro Zeile": ["One world per line", "Un univers par ligne", "Un mundo por línea"],
+        "Name | Suchtexte mit Komma | Farbe. Beispiel: Star Wars | Star Wars, Mandalorian | #ffe81f": ["Name | search terms separated by commas | color. Example: Star Wars | Star Wars, Mandalorian | #ffe81f", "Nom | termes de recherche séparés par des virgules | couleur. Exemple : Star Wars | Star Wars, Mandalorian | #ffe81f", "Nombre | términos de búsqueda separados por comas | color. Ejemplo: Star Wars | Star Wars, Mandalorian | #ffe81f"],
+        "Jellyfin-Sammlungen automatisch als Welt zeigen": ["Show Jellyfin collections as worlds automatically", "Afficher automatiquement les collections Jellyfin comme univers", "Mostrar las colecciones de Jellyfin como mundos"],
+        "Reihen auf der Startseite": ["Rows on the home screen", "Rangées de l’accueil", "Filas de la página de inicio"],
+        "Weil du … gesehen hast": ["Because you watched …", "Parce que tu as regardé…", "Porque viste…"],
+        "Noch nicht gesehen": ["Not watched yet", "Pas encore vus", "Aún sin ver"],
+        "Serien für dich": ["Shows for you", "Séries pour toi", "Series para ti"],
+        "Familienvideos wiederentdecken": ["Rediscover home videos", "Redécouvrir les vidéos de famille", "Redescubre los vídeos familiares"],
+        "Top bewertet": ["Top rated", "Les mieux notés", "Mejor valoradas"],
+        "Musik für dich": ["Music for you", "Musique pour toi", "Música para ti"],
+        "Kurzer Abend? Filme bis 100 Minuten": ["Short on time? Movies under 100 minutes", "Films de moins de 100 minutes", "Películas de menos de 100 minutos"],
+        "Filme aus einem Jahrzehnt": ["Movies from one decade", "Films d’une décennie", "Películas de una década"],
+        "Nochmal ansehen": ["Watch again", "À revoir", "Ver de nuevo"],
+        "Jellyfins „Kürzlich hinzugefügt“ zeigen": ["Show Jellyfin’s “Recently added”", "Afficher « Ajouts récents » de Jellyfin", "Mostrar «Añadido recientemente» de Jellyfin"],
+        "Anzahl Genre-Reihen (0 = aus)": ["Number of genre rows (0 = off)", "Nombre de rangées par genre (0 = désactivé)", "Número de filas por género (0 = no)"],
+        "Bestimmte Genres, mit Komma getrennt": ["Specific genres, separated by commas", "Genres précis, séparés par des virgules", "Géneros concretos, separados por comas"],
+        "Leer lassen für eure häufigsten Genres.": ["Leave empty for your most common genres.", "Laisser vide pour vos genres les plus fréquents.", "Dejar vacío para usar vuestros géneros más frecuentes."],
+        "Film-Quiz": ["Movie quiz", "Quiz cinéma", "Quiz de cine"],
+        "Film-Quiz anzeigen": ["Show the movie quiz", "Afficher le quiz cinéma", "Mostrar el quiz de cine"],
+        "Fragen pro Spiel": ["Questions per game", "Questions par partie", "Preguntas por partida"],
+        "Sekunden, bis das Bild scharf ist": ["Seconds until the picture is sharp", "Secondes avant que l’image soit nette", "Segundos hasta que la imagen se ve nítida"],
+        "Speichern": ["Save", "Enregistrer", "Guardar"],
+        "Nach dem Speichern die Jellyfin-Seite neu laden, auf dem Tablet die App neu öffnen.": ["After saving, reload the Jellyfin page or reopen the app.", "Après l’enregistrement, recharge la page Jellyfin ou rouvre l’application.", "Después de guardar, recarga la página de Jellyfin o vuelve a abrir la aplicación."],
+        "Automatisch nach Datum": ["Automatic by date", "Automatique selon la date", "Automático según la fecha"],
+        "Winter": ["Winter", "Hiver", "Invierno"],
+        "Frühling": ["Spring", "Printemps", "Primavera"],
+        "Sommer": ["Summer", "Été", "Verano"],
+        "Halloween": ["Halloween", "Halloween", "Halloween"],
+        "Foyer-Design verwenden (aus: nur die Funktionen)": ["Use the Foyer design (off: features only)", "Utiliser le design Foyer (sinon : fonctions seules)", "Usar el diseño de Foyer (si no, solo las funciones)"],
+        "Farben": ["Colors", "Couleurs", "Colores"],
+        "Kupfer": ["Copper", "Cuivre", "Cobre"],
+        "Foyer (Gold)": ["Foyer (gold)", "Foyer (or)", "Foyer (dorado)"],
+        "Ozean": ["Ocean", "Océan", "Océano"],
+        "Smaragd": ["Emerald", "Émeraude", "Esmeralda"],
+        "Violett": ["Violet", "Violet", "Violeta"],
+        "Rubin": ["Ruby", "Rubis", "Rubí"],
+        "Eigene Farben": ["Custom colors", "Couleurs personnalisées", "Colores propios"],
+        "Akzent": ["Accent", "Accent", "Acento"],
+        "Heller Akzent": ["Light accent", "Accent clair", "Acento claro"],
+        "Hintergrund": ["Background", "Arrière-plan", "Fondo"],
+        "Jahreszeiten-Design": ["Seasonal design", "Design saisonnier", "Diseño de temporada"],
+        "Aus, immer die Farben von oben": ["Off, always use the colors above", "Désactivé, toujours les couleurs ci-dessus", "No, usar siempre los colores de arriba"],
+        "Schnee im Winter-Design": ["Snow in the winter design", "Neige dans le design d’hiver", "Nieve en el diseño de invierno"],
+        "Bibliotheks-Links in der Kopfleiste zeigen": ["Show library links in the header", "Afficher les liens des médiathèques dans l’en-tête", "Mostrar enlaces de bibliotecas en la cabecera"],
+        "Dein Kino": ["Your cinema", "Ton cinéma", "Tu cine"],
+        "Name deines Kinos": ["Name of your cinema", "Nom de ton cinéma", "Nombre de tu cine"],
+        "Erscheint im Intro und bei der Anmeldung. Leer lassen für den Namen des Servers.": ["Shown in the intro and on the sign-in page. Leave empty to use the server name.", "Affiché dans l’intro et à la connexion. Laisser vide pour utiliser le nom du serveur.", "Aparece en la intro y al iniciar sesión. Dejar vacío para usar el nombre del servidor."],
+        "Mitgeliefertes Logo verwenden": ["Use the built-in logo", "Utiliser le logo fourni", "Usar el logo incluido"],
+        "Sprache": ["Language", "Langue", "Idioma"],
+        "Wie Jellyfin": ["Same as Jellyfin", "Comme Jellyfin", "Igual que Jellyfin"],
+        "Vorschau": ["Preview", "Aperçu", "Vista previa"],
+        "Dein nächster Film": ["Your next movie", "Ton prochain film", "Tu próxima película"],
+        "Abspielen": ["Play", "Lecture", "Reproducir"],
+        "Mehr Infos": ["More info", "Plus d’infos", "Más información"],
+        "Teilen und sichern": ["Share and back up", "Partager et sauvegarder", "Compartir y guardar"],
+        "Design exportieren": ["Export design", "Exporter le design", "Exportar diseño"],
+        "Alles exportieren": ["Export everything", "Tout exporter", "Exportar todo"],
+        "Datei importieren": ["Import file", "Importer un fichier", "Importar archivo"],
+        "„Design“ enthält Farben, Logo und Jahreszeiten, aber nicht den Namen deines Kinos. Nach dem Importieren noch speichern.": ["“Design” contains colors, logo and seasons, but not the name of your cinema. Remember to save after importing.", "« Design » contient les couleurs, le logo et les saisons, mais pas le nom de ton cinéma. Pense à enregistrer après l’importation.", "«Diseño» incluye colores, logo y temporadas, pero no el nombre de tu cine. Recuerda guardar después de importar."],
+        "Speichern hat nicht geklappt.": ["Saving did not work.", "L’enregistrement a échoué.", "No se pudo guardar."],
+        "Dieses Bild konnte nicht gelesen werden.": ["This image could not be read.", "Impossible de lire cette image.", "No se pudo leer esta imagen."],
+        "Das ist keine Foyer-Datei.": ["This is not a Foyer file.", "Ce n’est pas un fichier Foyer.", "Este no es un archivo de Foyer."],
+        "Importiert. Jetzt noch speichern.": ["Imported. Now save.", "Importé. Il reste à enregistrer.", "Importado. Ahora guarda."]
       };
-      var ENGLISCH = {
-        gespeichert: 'Saving did not work.', bild: 'This image could not be read.'
-      };
-      var deutsch = (document.documentElement.lang || navigator.language || '').toLowerCase().indexOf('de') === 0;
-      if (!deutsch) {
-        var lauf = document.createTreeWalker(formular, NodeFilter.SHOW_TEXT);
-        while (lauf.nextNode()) {
-          var alt = lauf.currentNode.nodeValue.trim();
-          if (EN[alt]) lauf.currentNode.nodeValue = EN[alt];
-        }
-        formular.querySelectorAll('[label]').forEach(function (f) {
-          var neu = EN[f.getAttribute('label')];
-          if (!neu) return;
-          f.setAttribute('label', neu);
-          if (f.label) f.label(neu);
-        });
+      var kurz = (document.documentElement.lang || navigator.language || '').toLowerCase().slice(0, 2);
+      var spalte = kurz === 'de' ? -1 : Math.max(0, ['en', 'fr', 'es'].indexOf(kurz));
+      function t(text) {
+        return spalte < 0 || !UEBERSETZT[text] ? text : UEBERSETZT[text][spalte];
       }
+      var lauf = document.createTreeWalker(formular, NodeFilter.SHOW_TEXT);
+      while (lauf.nextNode()) {
+        var alt = lauf.currentNode.nodeValue.trim();
+        if (alt && t(alt) !== alt) lauf.currentNode.nodeValue = t(alt);
+      }
+      formular.querySelectorAll('[label]').forEach(function (f) {
+        var neu = t(f.getAttribute('label'));
+        f.setAttribute('label', neu);
+        if (f.label) f.label(neu);
+      });
 
       function zeigeLogo(adresse) {
         logo.src = adresse || '';
@@ -208,7 +259,6 @@
       function zeigeFarben() {
         farben.style.display = schema.value === 'eigene' ? 'flex' : 'none';
       }
-      schema.addEventListener('change', zeigeFarben);
 
       // Auf hoechstens 256 Pixel verkleinern, damit die Startseite schnell bleibt
       logoDatei.addEventListener('change', function () {
@@ -223,20 +273,20 @@
           flaeche.width = Math.max(1, Math.round(b * faktor));
           flaeche.height = Math.max(1, Math.round(h * faktor));
           flaeche.getContext('2d').drawImage(bild, 0, 0, flaeche.width, flaeche.height);
-          neuesLogo = flaeche.toDataURL('image/png');
-          zeigeLogo(neuesLogo);
+          aktuellesLogo = flaeche.toDataURL('image/png');
+          zeigeVorschau();
           URL.revokeObjectURL(adresse);
         };
         bild.onerror = function () {
           URL.revokeObjectURL(adresse);
-          Dashboard.alert(deutsch ? 'Dieses Bild konnte nicht gelesen werden.' : ENGLISCH.bild);
+          Dashboard.alert(t('Dieses Bild konnte nicht gelesen werden.'));
         };
         bild.src = adresse;
       });
       seite.querySelector('#FoyerLogoWeg').addEventListener('click', function () {
-        neuesLogo = '';
+        aktuellesLogo = '';
         logoDatei.value = '';
-        zeigeLogo('');
+        zeigeVorschau();
       });
 
       function teile(text) {
@@ -252,20 +302,149 @@
         });
       }
 
+      // ---------- Vorschau ----------
+      var LOGO = "%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' width='256' height='256'%3E%3Crect x='16' y='16' width='224' height='224' rx='52' fill='{grund}'/%3E%3Crect x='19' y='19' width='218' height='218' rx='49' fill='none' stroke='{akzent}' stroke-width='6'/%3E%3Cpath d='M88 178 L168 178 L212 234 Q205 237 188 237 L68 237 Q51 237 44 234 Z' fill='{akzent}' opacity='.45'/%3E%3Cpath d='M76 178 V104 A52 52 0 0 1 180 104 V178 Z' fill='{akzent}'/%3E%3Cpath d='M90 178 V104 A38 38 0 0 1 166 104 V178 Z' fill='{hell}'/%3E%3Cpath d='M116 102 L116 150 L156 126 Z' fill='{grund}' stroke='{grund}' stroke-width='8' stroke-linejoin='round'/%3E%3C/svg%3E";
+      var FARBEN = { // [Akzent, heller Akzent, Hintergrund, Mitte]
+        foyer: ['#d9a441', '#f6e0b0', '#0b0a10'], kupfer: ['#c87533', '#f3b886', '#040714', '#0d1433'],
+        ozean: ['#1fa2c9', '#9fe3f5', '#03111a'], smaragd: ['#2fa36b', '#a9ebc6', '#04120c'],
+        violett: ['#8b5cf6', '#d3c0ff', '#0b0618'], rubin: ['#d12f45', '#ffb3bd', '#120408'],
+        winter: ['#d9323a', '#ffd27a', '#050b1a', '#0f2347'], fruehling: ['#4fbf7a', '#c8f0b0', '#07120d', '#10261c'],
+        sommer: ['#ff9f1c', '#ffe08a', '#041826', '#0e3550'], halloween: ['#ff7a1a', '#ffb066', '#0a0514', '#1a0f2e']
+      };
+      var LOGO_MUSTER = /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]{1,700000}$/;
+      var FARB_MUSTER = /^#[0-9a-f]{6}$/i;
+      var aktuellesLogo = '';
+      function feld(name) { return seite.querySelector('[data-wert="' + name + '"]'); }
+
+      function zeigeVorschau() {
+        var v = seite.querySelector('#FoyerVorschau');
+        var basis = schema.value === 'eigene' ? [feld('Akzent').value, feld('AkzentHell').value, feld('Hintergrund').value] : FARBEN[schema.value] || FARBEN.foyer;
+        var f = FARBEN[feld('Jahreszeit').value] || basis;
+        v.style.setProperty('--v-akzent', f[0]);
+        v.style.setProperty('--v-hell', f[1]);
+        v.style.setProperty('--v-grund', f[2]);
+        v.style.setProperty('--v-mitte', f[3] || 'color-mix(in srgb, ' + f[2] + ' 84%, ' + f[0] + ')');
+        var mitgeliefert = LOGO.split('{akzent}').join(basis[0]).split('{hell}').join(basis[1]).split('{grund}').join(basis[2]).replace(/#/g, '%23');
+        var bild = LOGO_MUSTER.test(aktuellesLogo) ? aktuellesLogo : 'data:image/svg+xml,' + mitgeliefert;
+        v.querySelector('[data-v=logo]').src = bild;
+        zeigeLogo(bild);
+        var info = ApiClient.serverInfo && ApiClient.serverInfo();
+        v.querySelector('[data-v=name]').textContent = feld('Name').value || (info && info.Name) || 'Jellyfin';
+        zeigeFarben();
+      }
+      formular.addEventListener('input', zeigeVorschau);
+      formular.addEventListener('change', zeigeVorschau);
+
+      // ---------- Kinderprofile ----------
+      var kinder = seite.querySelector('#FoyerKinder');
+      var kinderIds = [];
+      function gleich(id) { return String(id).replace(/-/g, '').toLowerCase(); }
+
+      function zeigeKinder() {
+        return ApiClient.getUsers().then(function (benutzer) {
+          kinder.textContent = '';
+          benutzer.forEach(function (b) {
+            var zeile = document.createElement('label');
+            zeile.style.cssText = 'display:flex;align-items:center;gap:.8em;min-height:44px;cursor:pointer';
+            var haken = document.createElement('input');
+            haken.type = 'checkbox';
+            haken.style.cssText = 'width:1.4em;height:1.4em';
+            haken.setAttribute('data-kind', gleich(b.Id));
+            haken.checked = kinderIds.indexOf(gleich(b.Id)) >= 0;
+            var name = document.createElement('span');
+            name.textContent = b.Name;
+            zeile.appendChild(haken);
+            zeile.appendChild(name);
+            kinder.appendChild(zeile);
+          });
+        });
+      }
+
+      // ---------- Formular und Werte ----------
+      function fuelle(werte) {
+        if (werte.Jahreszeit === 'kupfer') werte.Jahreszeit = 'normal';
+        jedesFeld(werte, function (feld, ziel, name) {
+          if (ziel[name] === undefined || ziel[name] === null) return;
+          if (feld.type === 'checkbox') feld.checked = Boolean(ziel[name]);
+          else if (feld.type === 'color') { if (FARB_MUSTER.test(ziel[name])) feld.value = ziel[name]; }
+          else if (feld.tagName === 'SELECT') {
+            if (Array.from(feld.options).some(function (o) { return o.value === String(ziel[name]); })) feld.value = ziel[name];
+          } else feld.value = ziel[name];
+        });
+        if (typeof werte.Logo === 'string') aktuellesLogo = LOGO_MUSTER.test(werte.Logo) ? werte.Logo : '';
+        if (Array.isArray(werte.Welten)) {
+          welten.value = werte.Welten.map(function (w) {
+            return [w.Name, [].concat(w.Suche || []).join(', '), w.Farbe || ''].join(' | ');
+          }).join('\n');
+        }
+        if (Array.isArray(werte.Genres)) genres.value = werte.Genres.join(', ');
+        zeigeVorschau();
+      }
+
+      function lies(werte) {
+        jedesFeld(werte, function (feld, ziel, name) {
+          if (feld.type === 'checkbox') ziel[name] = feld.checked;
+          else ziel[name] = feld.type === 'number' ? Number(feld.value) : feld.value;
+        });
+        werte.Logo = aktuellesLogo;
+        werte.Welten = welten.value.split('\n').map(function (zeile) {
+          var t = zeile.split('|').map(function (x) { return x.trim(); });
+          if (!t[0]) return null;
+          var suche = teile(t[1] || '');
+          return { Name: t[0], Suche: suche.length ? suche : [t[0]], Farbe: /^#[0-9a-f]{3,8}$/i.test(t[2] || '') ? t[2] : '' };
+        }).filter(Boolean);
+        werte.Genres = teile(genres.value);
+        var haken = kinder.querySelectorAll('[data-kind]');
+        // Ohne geladene Liste bleibt gespeichert, was da war
+        if (haken.length) {
+          werte.Kinderprofile = Array.from(haken).filter(function (k) { return k.checked; }).map(function (k) { return k.getAttribute('data-kind'); });
+        }
+        return werte;
+      }
+
+      // ---------- Teilen ----------
+      var DESIGN = ['Farbschema', 'Akzent', 'AkzentHell', 'Hintergrund', 'Logo', 'Jahreszeit', 'Schnee', 'Design'];
+      var meldung = seite.querySelector('#FoyerMeldung');
+
+      function exportiere(nurDesign) {
+        var alle = lies({});
+        var werte = {};
+        // Kinderprofile gehoeren zu diesem Server und nicht in eine Datei zum Teilen
+        (nurDesign ? DESIGN : Object.keys(alle).filter(function (k) { return k !== 'Kinderprofile'; })).forEach(function (k) { werte[k] = alle[k]; });
+        var adresse = URL.createObjectURL(new Blob([JSON.stringify({ foyer: 1, werte: werte }, null, 2)], { type: 'application/json' }));
+        var link = document.createElement('a');
+        link.href = adresse;
+        link.download = nurDesign ? 'foyer-design.json' : 'foyer-einstellungen.json';
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(function () { URL.revokeObjectURL(adresse); }, 10000);
+      }
+      seite.querySelector('#FoyerExportDesign').addEventListener('click', function () { exportiere(true); });
+      seite.querySelector('#FoyerExportAlles').addEventListener('click', function () { exportiere(false); });
+      var importDatei = seite.querySelector('#FoyerImportDatei');
+      seite.querySelector('#FoyerImport').addEventListener('click', function () { importDatei.click(); });
+      importDatei.addEventListener('change', function () {
+        var datei = importDatei.files[0];
+        if (!datei) return;
+        datei.text().then(function (text) {
+          var inhalt = JSON.parse(text);
+          if (!inhalt || inhalt.foyer !== 1 || !inhalt.werte || typeof inhalt.werte !== 'object') throw new Error('Format');
+          fuelle(inhalt.werte);
+          meldung.textContent = t('Importiert. Jetzt noch speichern.');
+        }).catch(function () {
+          meldung.textContent = t('Das ist keine Foyer-Datei.');
+        });
+        importDatei.value = '';
+      });
+
       seite.addEventListener('pageshow', function () {
         Dashboard.showLoadingMsg();
+        meldung.textContent = '';
         ApiClient.getPluginConfiguration(ID).then(function (werte) {
-          jedesFeld(werte, function (feld, ziel, name) {
-            if (feld.type === 'checkbox') feld.checked = Boolean(ziel[name]);
-            else feld.value = ziel[name];
-          });
-          neuesLogo = null;
-          zeigeLogo(werte.Logo);
-          zeigeFarben();
-          welten.value = (werte.Welten || []).map(function (w) {
-            return [w.Name, (w.Suche || []).join(', '), w.Farbe].join(' | ');
-          }).join('\n');
-          genres.value = (werte.Genres || []).join(', ');
+          fuelle(werte);
+          kinderIds = (werte.Kinderprofile || []).map(gleich);
+          return zeigeKinder();
         }).finally(function () { Dashboard.hideLoadingMsg(); });
       });
 
@@ -273,24 +452,12 @@
         e.preventDefault();
         Dashboard.showLoadingMsg();
         ApiClient.getPluginConfiguration(ID).then(function (werte) {
-          jedesFeld(werte, function (feld, ziel, name) {
-            if (feld.type === 'checkbox') ziel[name] = feld.checked;
-            else ziel[name] = feld.type === 'number' ? Number(feld.value) : feld.value;
-          });
-          if (neuesLogo !== null) werte.Logo = neuesLogo;
-          werte.Welten = welten.value.split('\n').map(function (zeile) {
-            var t = zeile.split('|').map(function (x) { return x.trim(); });
-            if (!t[0]) return null;
-            var suche = teile(t[1] || '');
-            return { Name: t[0], Suche: suche.length ? suche : [t[0]], Farbe: /^#[0-9a-f]{3,8}$/i.test(t[2] || '') ? t[2] : '' };
-          }).filter(Boolean);
-          werte.Genres = teile(genres.value);
-          return ApiClient.updatePluginConfiguration(ID, werte);
+          return ApiClient.updatePluginConfiguration(ID, lies(werte));
         }).then(function (ergebnis) {
           Dashboard.processPluginConfigurationUpdateResult(ergebnis);
         }, function () {
           Dashboard.hideLoadingMsg();
-          Dashboard.alert(deutsch ? 'Speichern hat nicht geklappt.' : ENGLISCH.gespeichert);
+          Dashboard.alert(t('Speichern hat nicht geklappt.'));
         });
         return false;
       });

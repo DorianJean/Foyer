@@ -29,7 +29,7 @@ manifest[0].update({
     "owner": "Garothikal Games",
     "category": "General",
 })
-alte = [v for v in manifest[0]["versions"] if v["version"] != version]
+alte = [v for v in manifest[0]["versions"] if v["version"] != version and "/Foyer_" in v["sourceUrl"]]
 manifest[0]["versions"] = [{
     "version": version,
     "changelog": (wurzel / "aenderungen.txt").read_text("utf-8").strip(),

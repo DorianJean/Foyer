@@ -12,7 +12,7 @@ html,
 body,
 .backgroundContainer,
 .skinBody {
-  background: radial-gradient(ellipse at 20% 0%, var(--bg-mid) 0%, var(--bg-deep) 60%) fixed !important;
+  background: radial-gradient(ellipse at 20% 0%, var(--grund-mitte) 0%, var(--grund) 60%) fixed !important;
   color: var(--text);
   font-family: "Segoe UI", "Helvetica Neue", Arial, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -20,11 +20,11 @@ body,
 
 .backdropContainer,
 .backgroundContainer.withBackdrop {
-  background-color: var(--bg-deep) !important;
+  background-color: var(--grund) !important;
 }
 
 ::selection {
-  background: var(--copper);
+  background: var(--akzent);
   color: #1b0f06;
 }
 
@@ -32,7 +32,7 @@ body,
 a:focus-visible,
 button:focus-visible,
 .emby-button:focus-visible {
-  outline: 2px solid var(--copper-light);
+  outline: 2px solid var(--akzent-hell);
   outline-offset: 2px;
 }
 
@@ -46,13 +46,13 @@ button:focus-visible,
 }
 
 /* Alle Bibliotheks-Links neben dem Servernamen ausblenden */
-:root[data-kk-links="aus"] .MuiAppBar-root .MuiToolbar-root .MuiStack-root > a.MuiButton-sizeMedium {
+:root[data-fy-links="aus"] .MuiAppBar-root .MuiToolbar-root .MuiStack-root > a.MuiButton-sizeMedium {
   display: none !important;
 }
 
 /* ---------- Seitenmenü ---------- */
 .mainDrawer {
-  background: linear-gradient(180deg, var(--bg-mid), var(--bg-deep)) !important;
+  background: linear-gradient(180deg, var(--grund-mitte), var(--grund)) !important;
   border-right: 1px solid rgba(255, 255, 255, 0.06);
 }
 
@@ -67,7 +67,7 @@ button:focus-visible,
 }
 
 .navMenuOption-selected {
-  background: linear-gradient(135deg, var(--copper-light), var(--copper)) !important;
+  background: linear-gradient(135deg, var(--akzent-hell), var(--akzent)) !important;
   color: #1b0f06 !important;
 }
 
@@ -79,7 +79,7 @@ button:focus-visible,
 }
 
 /* ---------- Poster-Karten ---------- */
-@keyframes kk-card-in {
+@keyframes fy-card-in {
   from {
     opacity: 0;
     transform: translateY(12px);
@@ -91,7 +91,7 @@ button:focus-visible,
 }
 
 .card {
-  animation: kk-card-in 0.5s var(--ease) both;
+  animation: fy-card-in 0.5s var(--ease) both;
 }
 
 .cardBox {
@@ -119,12 +119,12 @@ button:focus-visible,
   z-index: 5;
 }
 
-/* Heller Disney+-Rahmen mit Kupfer-Leuchten */
+/* Heller Rahmen mit Leuchten */
 .cardBox:hover .cardScalable {
-  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85), 0 14px 34px rgba(0, 0, 0, 0.6), 0 0 26px var(--copper-glow);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85), 0 14px 34px rgba(0, 0, 0, 0.6), 0 0 26px var(--akzent-glut);
 }
 
-/* Bild zoomt innerhalb des Rahmens, wie bei Netflix */
+/* Bild zoomt innerhalb des Rahmens */
 .cardBox:hover .cardImageContainer {
   transform: scale(1.06);
   filter: brightness(1.08);
@@ -138,7 +138,7 @@ button:focus-visible,
   color: var(--text-dim);
 }
 
-/* ---------- Fortschrittsbalken (Netflix-Rot) ---------- */
+/* ---------- Fortschrittsbalken ---------- */
 .itemProgressBar {
   background: rgba(255, 255, 255, 0.18) !important;
   border-radius: 4px;
@@ -146,7 +146,7 @@ button:focus-visible,
 }
 
 .itemProgressBarForeground {
-  background: var(--netflix-red) !important;
+  background: var(--fortschritt) !important;
   border-radius: 4px;
   box-shadow: 0 0 8px rgba(229, 9, 20, 0.6);
 }
@@ -160,12 +160,12 @@ button:focus-visible,
 }
 
 .emby-button.button-submit {
-  background: linear-gradient(135deg, var(--copper-light), var(--copper)) !important;
+  background: linear-gradient(135deg, var(--akzent-hell), var(--akzent)) !important;
   color: #1b0f06 !important;
 }
 
 .emby-button.button-submit:hover {
-  box-shadow: 0 0 22px var(--copper-glow);
+  box-shadow: 0 0 22px var(--akzent-glut);
   transform: translateY(-1px);
 }
 
@@ -179,17 +179,17 @@ button:focus-visible,
   background: rgba(255, 255, 255, 0.1);
 }
 
-/* Play-Button in Kupfer */
+/* Play-Button in Akzentfarbe */
 .btnPlay.emby-button,
 .detailButton.btnPlay {
-  background: linear-gradient(135deg, var(--copper-light), var(--copper)) !important;
+  background: linear-gradient(135deg, var(--akzent-hell), var(--akzent)) !important;
   color: #1b0f06 !important;
   border-radius: 10px;
   font-weight: 700;
 }
 
 .btnPlay.emby-button:hover {
-  box-shadow: 0 0 22px var(--copper-glow);
+  box-shadow: 0 0 22px var(--akzent-glut);
   transform: translateY(-1px);
 }
 
@@ -206,7 +206,7 @@ button:focus-visible,
 .emby-input,
 .emby-select,
 .emby-textarea {
-  background: var(--surface) !important;
+  background: var(--flaeche) !important;
   border: 1px solid rgba(255, 255, 255, 0.12) !important;
   border-radius: 8px;
   color: var(--text) !important;
@@ -215,13 +215,13 @@ button:focus-visible,
 
 .emby-input:focus,
 .emby-select:focus {
-  border-color: var(--copper) !important;
-  box-shadow: 0 0 0 3px var(--copper-glow);
+  border-color: var(--akzent) !important;
+  box-shadow: 0 0 0 3px var(--akzent-glut);
 }
 
 .dialog,
 .formDialogContent {
-  background: var(--surface) !important;
+  background: var(--flaeche) !important;
   border-radius: 16px;
   color: var(--text);
 }
@@ -243,7 +243,7 @@ button:focus-visible,
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--copper);
+  background: var(--akzent);
 }
 
 /* ==========================================================
@@ -266,7 +266,7 @@ button:focus-visible,
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(4, 7, 20, 0) 40%, var(--bg-deep) 100%);
+  background: linear-gradient(180deg, rgba(4, 7, 20, 0) 40%, var(--grund) 100%);
   pointer-events: none;
 }
 
@@ -277,11 +277,11 @@ button:focus-visible,
 
 /* Glas-Band mit Titel */
 .detailRibbon {
-  background: color-mix(in srgb, var(--bg-mid) 55%, transparent) !important;
+  background: color-mix(in srgb, var(--grund-mitte) 55%, transparent) !important;
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border-top: 1px solid color-mix(in srgb, var(--copper-light) 28%, transparent);
-  border-bottom: 1px solid color-mix(in srgb, var(--copper-light) 12%, transparent);
+  border-top: 1px solid color-mix(in srgb, var(--akzent-hell) 28%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--akzent-hell) 12%, transparent);
 }
 
 /* Nur am Laptop/PC (Maus, breiter Bildschirm): Titel links, Buttons rechts, bündig mit dem Text darunter.
@@ -359,12 +359,12 @@ button:focus-visible,
   }
 }
 
-/* Poster mit Kupfer-Glühen (ohne Hover-Bewegung) */
+/* Poster mit Glühen (ohne Hover-Bewegung) */
 .detailImageContainer .cardBox,
 .detailImageContainer .card,
 .detailImageContainer img {
   border-radius: 16px !important;
-  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.65), 0 0 46px var(--copper-glow) !important;
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.65), 0 0 46px var(--akzent-glut) !important;
 }
 
 .detailImageContainer .cardBox:hover {
@@ -376,13 +376,13 @@ button:focus-visible,
   filter: none;
 }
 
-/* Titel mit Kupfer-Verlauf und Akzentlinie */
+/* Titel mit Farbverlauf und Akzentlinie */
 .itemDetailPage h1.itemName {
   font-size: clamp(1.6rem, 2.4vw, 2.3rem);
   line-height: 1.15;
   font-weight: 800;
   letter-spacing: -0.01em;
-  background: linear-gradient(90deg, #ffffff 0%, var(--copper-light) 100%);
+  background: linear-gradient(90deg, #ffffff 0%, var(--akzent-hell) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -402,7 +402,7 @@ button:focus-visible,
   height: 3px;
   margin-top: 0.3em;
   border-radius: 2px;
-  background: linear-gradient(90deg, var(--copper-light), var(--copper));
+  background: linear-gradient(90deg, var(--akzent-hell), var(--akzent));
 }
 
 .itemMiscInfo {
@@ -413,14 +413,14 @@ button:focus-visible,
 .itemDetailPage .sectionTitle {
   font-weight: 800;
   padding-left: 0.6em;
-  border-left: 3px solid var(--copper);
+  border-left: 3px solid var(--akzent);
 }
 
 /* ==========================================================
    Logo in der Kopfleiste
    ========================================================== */
 .MuiAppBar-root .MuiButton-startIcon img {
-  content: var(--kk-logo);
+  content: var(--fy-logo);
   max-height: 1.6em !important;
   max-width: 1.6em !important;
 }
@@ -457,20 +457,20 @@ button:focus-visible,
 
 /* ---------- Begrüßung ganz oben ---------- */
 .homeSectionsContainer::before {
-  content: "Welcome to " var(--kk-marke);
+  content: var(--fy-willkommen, "") var(--fy-marke);
   display: block;
   padding: 0.9em 3.3% 0.1em;
   font-size: clamp(1.8rem, 3.6vw, 3rem);
   font-weight: 800;
   letter-spacing: -0.01em;
-  background: linear-gradient(90deg, #ffffff 0%, var(--copper-light) 70%);
+  background: linear-gradient(90deg, #ffffff 0%, var(--akzent-hell) 70%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 /* ---------- Reihen: sanftes Einblenden nacheinander ---------- */
-@keyframes kk-fade {
+@keyframes fy-fade {
   from {
     opacity: 0;
   }
@@ -481,7 +481,7 @@ button:focus-visible,
 
 .homeSectionsContainer > .verticalSection {
   margin-bottom: 1.4em;
-  animation: kk-fade 0.7s var(--ease) both;
+  animation: fy-fade 0.7s var(--ease) both;
 }
 
 .homeSectionsContainer > .verticalSection:nth-child(2) { animation-delay: 0.08s; }
@@ -494,7 +494,7 @@ button:focus-visible,
   font-size: 1.45rem;
   font-weight: 800;
   padding-left: 0.6em;
-  border-left: 3px solid var(--copper);
+  border-left: 3px solid var(--akzent);
 }
 
 /* ---------- Bibliotheks-Kacheln ("Meine Medien") ---------- */
@@ -545,23 +545,23 @@ button:focus-visible,
    1. Kacheln folgen jetzt den Theme-Farben (für die Jahreszeiten)
    ========================================================== */
 .defaultCardBackground1 {
-  background: linear-gradient(135deg, color-mix(in srgb, var(--copper) 55%, #000), var(--copper)) !important;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--akzent) 55%, #000), var(--akzent)) !important;
 }
 
 .defaultCardBackground2 {
-  background: linear-gradient(135deg, var(--bg-mid), color-mix(in srgb, var(--copper) 35%, var(--bg-mid))) !important;
+  background: linear-gradient(135deg, var(--grund-mitte), color-mix(in srgb, var(--akzent) 35%, var(--grund-mitte))) !important;
 }
 
 .defaultCardBackground3 {
-  background: linear-gradient(135deg, var(--copper), var(--copper-light)) !important;
+  background: linear-gradient(135deg, var(--akzent), var(--akzent-hell)) !important;
 }
 
 .defaultCardBackground4 {
-  background: linear-gradient(135deg, var(--surface), color-mix(in srgb, var(--copper) 50%, #000)) !important;
+  background: linear-gradient(135deg, var(--flaeche), color-mix(in srgb, var(--akzent) 50%, #000)) !important;
 }
 
 .defaultCardBackground5 {
-  background: linear-gradient(135deg, var(--bg-mid), var(--copper)) !important;
+  background: linear-gradient(135deg, var(--grund-mitte), var(--akzent)) !important;
 }
 
 /* ==========================================================
@@ -590,7 +590,7 @@ button:focus-visible,
   color: var(--text-dim);
 }
 
-/* Fortschrittsbalken: Netflix-Rot, wächst beim Darüberfahren */
+/* Fortschrittsbalken: wächst beim Darüberfahren */
 .osdControls .mdl-slider-background-flex-inner {
   background: rgba(255, 255, 255, 0.18) !important;
   border-radius: 4px;
@@ -602,7 +602,7 @@ button:focus-visible,
 }
 
 .osdControls .mdl-slider-background-lower {
-  background: var(--netflix-red) !important;
+  background: var(--fortschritt) !important;
   border-radius: 4px;
   box-shadow: 0 0 10px rgba(229, 9, 20, 0.55);
 }
@@ -614,19 +614,19 @@ button:focus-visible,
 
 /* Reglerknopf */
 .osdControls .mdl-slider::-webkit-slider-thumb {
-  background: var(--netflix-red) !important;
+  background: var(--fortschritt) !important;
   box-shadow: 0 0 10px rgba(229, 9, 20, 0.6);
 }
 
 .osdControls .mdl-slider::-moz-range-thumb {
-  background: var(--netflix-red) !important;
+  background: var(--fortschritt) !important;
   box-shadow: 0 0 10px rgba(229, 9, 20, 0.6);
 }
 
 /* Zeit-Blase beim Darüberfahren */
 .sliderBubble {
-  background: color-mix(in srgb, var(--bg-mid) 92%, transparent) !important;
-  border: 1px solid color-mix(in srgb, var(--copper-light) 40%, transparent);
+  background: color-mix(in srgb, var(--grund-mitte) 92%, transparent) !important;
+  border: 1px solid color-mix(in srgb, var(--akzent-hell) 40%, transparent);
   border-radius: 8px;
   color: var(--text) !important;
   backdrop-filter: blur(8px);
@@ -644,15 +644,15 @@ button:focus-visible,
   transform: scale(1.1);
 }
 
-/* Pause/Play als Kupfer-Kreis */
+/* Pause/Play als Kreis */
 .osdControls .btnPause {
-  background: linear-gradient(135deg, var(--copper-light), var(--copper)) !important;
+  background: linear-gradient(135deg, var(--akzent-hell), var(--akzent)) !important;
   color: #1b0f06 !important;
-  box-shadow: 0 0 20px var(--copper-glow);
+  box-shadow: 0 0 20px var(--akzent-glut);
 }
 
 .osdControls .btnPause:hover {
-  background: linear-gradient(135deg, var(--copper-light), var(--copper)) !important;
+  background: linear-gradient(135deg, var(--akzent-hell), var(--akzent)) !important;
   transform: scale(1.12);
 }
 
@@ -686,33 +686,33 @@ button:focus-visible,
 }
 
 .personCard .cardBox:hover .cardScalable {
-  box-shadow: 0 0 0 3px var(--copper), 0 14px 34px rgba(0, 0, 0, 0.6), 0 0 28px var(--copper-glow);
+  box-shadow: 0 0 0 3px var(--akzent), 0 14px 34px rgba(0, 0, 0, 0.6), 0 0 28px var(--akzent-glut);
 }
 
 /* ==========================================================
    4. Jahreszeiten-Themen
    foyer.js wählt das Thema automatisch nach Datum.
    Fest einstellen: Dashboard > Plugins > Foyer.
-   Außerhalb der Themen gilt das normale Kupfer-Design.
+   Außerhalb der Themen gilt das eingestellte Farbschema.
    ========================================================== */
 
 /* THEMA WINTER / WEIHNACHTEN: Eisblau, Rot und Gold, mit Schnee */
-:root[data-kk-zeit="winter"] {
-  --bg-deep: #050b1a;
-  --bg-mid: #0f2347;
-  --surface: #14284f;
-  --copper: #d9323a;
-  --copper-light: #ffd27a;
-  --copper-glow: rgba(217, 50, 58, 0.4);
+:root[data-fy-zeit="winter"] {
+  --grund: #050b1a;
+  --grund-mitte: #0f2347;
+  --flaeche: #14284f;
+  --akzent: #d9323a;
+  --akzent-hell: #ffd27a;
+  --akzent-glut: rgba(217, 50, 58, 0.4);
 }
 
-@keyframes kk-snow {
+@keyframes fy-snow {
   to {
     background-position: 0 200px;
   }
 }
 
-:root[data-kk-zeit="winter"][data-kk-schnee="an"] body::before {
+:root[data-fy-zeit="winter"][data-fy-schnee="an"] body::before {
   content: "";
   position: fixed;
   inset: 0;
@@ -726,51 +726,51 @@ button:focus-visible,
     radial-gradient(2px 2px at 130px 80px, #fff, transparent),
     radial-gradient(3px 3px at 160px 120px, #fff, transparent);
   background-size: 200px 200px;
-  animation: kk-snow 14s linear infinite;
+  animation: fy-snow 14s linear infinite;
 }
 
-:root[data-kk-zeit="winter"][data-kk-schnee="an"] body:has(.videoPlayerContainer)::before {
+:root[data-fy-zeit="winter"][data-fy-schnee="an"] body:has(.videoPlayerContainer)::before {
   display: none;
 }
 
-:root[data-kk-zeit="winter"][data-kk-schnee="an"] body:has(#videoOsdPage:not(.hide))::before {
+:root[data-fy-zeit="winter"][data-fy-schnee="an"] body:has(#videoOsdPage:not(.hide))::before {
   display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :root[data-kk-zeit="winter"][data-kk-schnee="an"] body::before {
+  :root[data-fy-zeit="winter"][data-fy-schnee="an"] body::before {
     animation: none;
   }
 }
 
 /* THEMA HALLOWEEN: Violett und Orange */
-:root[data-kk-zeit="halloween"] {
-  --bg-deep: #0a0514;
-  --bg-mid: #1a0f2e;
-  --surface: #22123a;
-  --copper: #ff7a1a;
-  --copper-light: #ffb066;
-  --copper-glow: rgba(255, 122, 26, 0.4);
+:root[data-fy-zeit="halloween"] {
+  --grund: #0a0514;
+  --grund-mitte: #1a0f2e;
+  --flaeche: #22123a;
+  --akzent: #ff7a1a;
+  --akzent-hell: #ffb066;
+  --akzent-glut: rgba(255, 122, 26, 0.4);
 }
 
 /* THEMA FRÜHLING: Dunkles Grün und frisches Hellgrün */
-:root[data-kk-zeit="fruehling"] {
-  --bg-deep: #07120d;
-  --bg-mid: #10261c;
-  --surface: #14301f;
-  --copper: #4fbf7a;
-  --copper-light: #c8f0b0;
-  --copper-glow: rgba(79, 191, 122, 0.4);
+:root[data-fy-zeit="fruehling"] {
+  --grund: #07120d;
+  --grund-mitte: #10261c;
+  --flaeche: #14301f;
+  --akzent: #4fbf7a;
+  --akzent-hell: #c8f0b0;
+  --akzent-glut: rgba(79, 191, 122, 0.4);
 }
 
 /* THEMA SOMMER: Tiefes Meerblau und Sonnengelb */
-:root[data-kk-zeit="sommer"] {
-  --bg-deep: #041826;
-  --bg-mid: #0e3550;
-  --surface: #0f4466;
-  --copper: #ff9f1c;
-  --copper-light: #ffe08a;
-  --copper-glow: rgba(255, 159, 28, 0.4);
+:root[data-fy-zeit="sommer"] {
+  --grund: #041826;
+  --grund-mitte: #0e3550;
+  --flaeche: #0f4466;
+  --akzent: #ff9f1c;
+  --akzent-hell: #ffe08a;
+  --akzent-glut: rgba(255, 159, 28, 0.4);
 }
 
 /* ---- Bewegung reduzieren (Player und Karten) ---- */
@@ -786,7 +786,7 @@ button:focus-visible,
    Login-Seite
    ========================================================== */
 
-@keyframes kk-login-in {
+@keyframes fy-login-in {
   from {
     opacity: 0;
     transform: translateY(18px) scale(0.98);
@@ -799,17 +799,17 @@ button:focus-visible,
 
 /* Hintergrund mit sanftem Leuchten oben */
 #loginPage {
-  background: radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--copper) 24%, var(--bg-mid)) 0%, var(--bg-deep) 62%) !important;
+  background: radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--akzent) 24%, var(--grund-mitte)) 0%, var(--grund) 62%) !important;
 }
 
 /* Eigenes Logo statt Jellyfin-Symbol */
 #loginPage .imgLogoIcon {
-  content: var(--kk-logo);
+  content: var(--fy-logo);
   width: 96px !important;
   height: 96px !important;
   max-width: 96px !important;
   object-fit: contain;
-  filter: drop-shadow(0 10px 30px var(--copper-glow));
+  filter: drop-shadow(0 10px 30px var(--akzent-glut));
 }
 
 /* Glas-Karte um das Anmeldeformular */
@@ -819,25 +819,25 @@ button:focus-visible,
   margin-left: auto;
   margin-right: auto;
   padding: 1.6em 1.6em 1.2em;
-  background: color-mix(in srgb, var(--bg-mid) 55%, transparent);
+  background: color-mix(in srgb, var(--grund-mitte) 55%, transparent);
   -webkit-backdrop-filter: blur(18px);
   backdrop-filter: blur(18px);
-  border: 1px solid color-mix(in srgb, var(--copper-light) 28%, transparent);
+  border: 1px solid color-mix(in srgb, var(--akzent-hell) 28%, transparent);
   border-radius: 20px;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 60px var(--copper-glow);
-  animation: kk-login-in 0.7s var(--ease) both;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 60px var(--akzent-glut);
+  animation: fy-login-in 0.7s var(--ease) both;
 }
 
 /* Schriftzug über den Eingabefeldern */
 #loginPage .manualLoginForm::before {
-  content: var(--kk-marke);
+  content: var(--fy-marke);
   display: block;
   margin-bottom: 0.5em;
   text-align: center;
   font-size: 2rem;
   font-weight: 800;
   letter-spacing: -0.01em;
-  background: linear-gradient(90deg, #ffffff 0%, var(--copper-light) 100%);
+  background: linear-gradient(90deg, #ffffff 0%, var(--akzent-hell) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -865,7 +865,7 @@ button:focus-visible,
 #loginPage .btnManual:hover,
 #loginPage .btnCancel:hover,
 #loginPage .btnSelectServer:hover {
-  color: var(--copper-light);
+  color: var(--akzent-hell);
 }
 
 /* Hinweistext */
@@ -886,7 +886,4 @@ button:focus-visible,
   #loginPage .visualLoginForm {
     animation: none;
   }
-}
-:root[data-kk-sprache="de"] .homeSectionsContainer::before {
-  content: "Willkommen bei " var(--kk-marke);
 }

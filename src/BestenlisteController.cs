@@ -20,8 +20,14 @@ public class BestenlisteController : ControllerBase
     // Neben den Einstellungen, damit die Liste Aktualisierungen des Plugins übersteht
     private static string Datei => Path.Combine(Path.GetDirectoryName(Plugin.Instance!.ConfigurationFilePath)!, "Foyer.bestenliste.json");
 
-    // Ablage bis Version 1.2
-    private static string AlteDatei => Path.Combine(Path.GetDirectoryName(Path.GetDirectoryName(Datei)!) ?? string.Empty, "KupferKino", "bestenliste.json");
+    // Frühere Fassungen legten die Liste in einem eigenen Ordner neben den Plugins ab
+    private static string? AlteDatei()
+    {
+        var plugins = Path.GetDirectoryName(Path.GetDirectoryName(Datei)!);
+        return Directory.Exists(plugins)
+            ? Directory.EnumerateDirectories(plugins).Select(o => Path.Combine(o, "bestenliste.json")).FirstOrDefault(System.IO.File.Exists)
+            : null;
+    }
 
     [HttpGet]
     public ActionResult<IEnumerable<Eintrag>> Hole()
@@ -72,8 +78,8 @@ public class BestenlisteController : ControllerBase
     {
         try
         {
-            var datei = System.IO.File.Exists(Datei) ? Datei : AlteDatei;
-            if (System.IO.File.Exists(datei))
+            var datei = System.IO.File.Exists(Datei) ? Datei : AlteDatei();
+            if (datei is not null)
             {
                 return JsonSerializer.Deserialize<Dictionary<string, Eintrag>>(System.IO.File.ReadAllText(datei)) ?? new();
             }
