@@ -1,0 +1,20 @@
+[
+  {
+    "guid": "6f3c1c52-7d0b-4f0e-9a43-2b8e5f6c7a10",
+    "name": "KupferKino",
+    "description": "Banner, Welten, Vorschläge, Quiz und Design für KupferKino.",
+    "overview": "KupferKino als Plugin",
+    "owner": "Garothikal Games",
+    "category": "General",
+    "versions": [
+      {
+        "version": "1.1.0.0",
+        "changelog": "Startseite lädt schneller, Reihen entstehen erst beim Scrollen, Updates per Klick",
+        "targetAbi": "12.0.0.0",
+        "sourceUrl": "https://github.com/DorianJean/KupferKino/releases/download/v1.1.0.0/KupferKino_1.1.0.0.zip",
+        "checksum": "6436188a33b6e17610407f4129e270de",
+        "timestamp": "2026-12-29T16:20:17Z"
+      }
+    ]
+  }
+]
