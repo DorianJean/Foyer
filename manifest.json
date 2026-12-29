@@ -1,12 +1,20 @@
 [
   {
     "guid": "6f3c1c52-7d0b-4f0e-9a43-2b8e5f6c7a10",
-    "name": "KupferKino",
-    "description": "Banner, Welten, Vorschläge, Quiz und Design für KupferKino.",
-    "overview": "KupferKino als Plugin",
+    "name": "Foyer",
+    "description": "A cinema-style home screen for Jellyfin: banner, worlds, suggestions, movie quiz and themes. German and English.",
+    "overview": "A cinema-style home screen",
     "owner": "Garothikal Games",
     "category": "General",
     "versions": [
+      {
+        "version": "1.3.0.0",
+        "changelog": "Now called Foyer and ready for every server: own name, logo and colors, five color schemes, German and English. Settings from KupferKino are kept.\nHeißt jetzt Foyer und passt zu jedem Server: eigener Name, Logo und Farben, fünf Farbschemata, Deutsch und Englisch. Einstellungen aus KupferKino bleiben erhalten.",
+        "targetAbi": "12.0.0.0",
+        "sourceUrl": "https://github.com/DorianJean/Foyer/releases/download/v1.3.0.0/Foyer_1.3.0.0.zip",
+        "checksum": "3eda82a501bfc1299edfa4b9b5ca4383",
+        "timestamp": "2026-12-29T16:56:53Z"
+      },
       {
         "version": "1.1.0.0",
         "changelog": "Startseite lädt schneller, Reihen entstehen erst beim Scrollen, Updates per Klick",
