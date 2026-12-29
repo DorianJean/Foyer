@@ -1,0 +1,2 @@
+<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>net10.0</TargetFramework><Nullable>enable</Nullable><AssemblyVersion>12.0.0.0</AssemblyVersion></PropertyGroup>
+<ItemGroup><FrameworkReference Include="Microsoft.AspNetCore.App"/><ProjectReference Include="../common/MediaBrowser.Common.csproj"/><Compile Include="$(JellyfinQuelle)/MediaBrowser.Controller/Plugins/IPluginServiceRegistrator.cs"/></ItemGroup></Project>

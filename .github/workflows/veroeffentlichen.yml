@@ -1,0 +1,65 @@
+name: Plugin veröffentlichen
+
+# Läuft bei jeder Änderung. Eine neue Version erscheint nur,
+# wenn die Nummer in src/KupferKino.csproj noch nicht veröffentlicht ist.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: veroeffentlichen
+
+env:
+  # Fester Stand von Jellyfin, gegen den gebaut wird
+  JELLYFIN_STAND: 8d9b2e8f7a75476ef4a9830960d8a38991f7144a
+
+jobs:
+  bauen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Version prüfen
+        id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v=$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' src/KupferKino.csproj)
+          echo "nummer=$v" >> "$GITHUB_OUTPUT"
+          if gh release view "v$v" >/dev/null 2>&1; then
+            echo "Version $v gibt es schon, nichts zu tun."
+          else
+            echo "neu=ja" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-dotnet@v6
+        if: steps.version.outputs.neu == 'ja'
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Bauen
+        if: steps.version.outputs.neu == 'ja'
+        run: |
+          git init -q jellyfin
+          git -C jellyfin fetch -q --depth 1 https://github.com/jellyfin/jellyfin "$JELLYFIN_STAND"
+          git -C jellyfin checkout -q FETCH_HEAD
+          rm -f jellyfin/global.json
+          dotnet build src/KupferKino.csproj -c Release -o ausgabe -p:JellyfinQuelle="$PWD/jellyfin"
+
+      - name: Veröffentlichen
+        if: steps.version.outputs.neu == 'ja'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMMER: ${{ steps.version.outputs.nummer }}
+        run: |
+          python3 werkzeuge/veroeffentlichen.py "$GITHUB_REPOSITORY"
+          gh release create "v$NUMMER" "ausgabe/KupferKino_$NUMMER.zip" --target "$GITHUB_SHA" --title "KupferKino $NUMMER" --notes-file aenderungen.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add manifest.json
+          git commit -m "Version $NUMMER in manifest.json eintragen"
+          git pull --rebase
+          git push

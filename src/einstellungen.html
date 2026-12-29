@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="de">
+<head><title>KupferKino</title></head>
+<body>
+<div id="KupferKinoSeite" data-role="page" class="page type-interior pluginConfigurationPage" data-require="emby-input,emby-button,emby-select,emby-checkbox,emby-textarea">
+  <div data-role="content">
+    <div class="content-primary">
+      <form id="KupferKinoFormular">
+        <h1>KupferKino</h1>
+        <p>Nach dem Speichern die Jellyfin-Seite neu laden, auf dem Tablet die App neu öffnen.</p>
+
+        <h2>Banner</h2>
+        <div class="inputContainer"><input is="emby-input" type="number" min="1" max="20" required data-wert="Anzahl" label="Titel im Banner"></div>
+        <div class="inputContainer"><input is="emby-input" type="number" min="0" max="5" required data-wert="Weiterschauen" label="Davon angefangene Titel zuerst (0 = aus)"></div>
+        <div class="inputContainer"><input is="emby-input" type="number" min="3" max="60" required data-wert="Sekunden" label="Sekunden pro Titel"></div>
+        <label class="emby-checkbox-label"><input is="emby-checkbox" type="checkbox" data-wert="LoginHintergrund"><span>Filme hinter der Profilauswahl zeigen</span></label>
+        <label class="emby-checkbox-label"><input is="emby-checkbox" type="checkbox" data-wert="Ueberraschung"><span>Knopf „Überrasch mich“</span></label>
+
+        <h2>Aussehen</h2>
+        <div class="selectContainer">
+          <select is="emby-select" data-wert="Jahreszeit" label="Design">
+            <option value="auto">Automatisch nach Datum</option>
+            <option value="kupfer">Kupfer</option>
+            <option value="winter">Winter</option>
+            <option value="fruehling">Frühling</option>
+            <option value="sommer">Sommer</option>
+            <option value="halloween">Halloween</option>
+          </select>
+        </div>
+        <label class="emby-checkbox-label"><input is="emby-checkbox" type="checkbox" data-wert="Intro"><span>Kino-Intro</span></label>
+        <label class="emby-checkbox-label"><input is="emby-checkbox" type="checkbox" data-wert="IntroTon"><span>Intro mit Ton</span></label>
+        <div class="inputContainer"><input is="emby-input" type="number" min="0" max="90" required data-wert="NeuTage" label="Abzeichen „NEU“ für so viele Tage (0 = aus)"></div>
+        <label class="emby-checkbox-label"><input is="emby-checkbox" type="checkbox" data-wert="Abzeichen4k"><span>Abzeichen „4K“</span></label>
+
+        <h2>Welten</h2>
+        <div class="inputContainer">
+          <textarea is="emby-textarea" id="KupferKinoWelten" rows="5" class="emby-textarea" style="width:100%;box-sizing:border-box" label="Eine Welt pro Zeile"></textarea>
+          <div class="fieldDescription">Name | Suchtexte mit Komma | Farbe. Beispiel: Star Wars | Star Wars, Mandalorian | #ffe81f</div>
+        </div>
+        <label class="emby-checkbox-label"><input is="emby-checkbox" type="checkbox" data-wert="Sammlungen"><span>Jellyfin-Sammlungen automatisch als Welt zeigen</span></label>
+
+        <h2>Reihen auf der Startseite</h2>
+        <label class="emby-checkbox-label"><input is="emby-checkbox" type="checkbox" data-wert="Vorschlaege.WeilGesehen"><span>Weil du … gesehen hast</span></label>
+        <label class="emby-checkbox-label"><input is="emby-checkbox" type="checkbox" data-wert="Vorschlaege.Ungesehen"><span>Noch nicht gesehen</span></label>
+        <label class="emby-checkbox-label"><input is="emby-checkbox" type="checkbox" data-wert="Vorschlaege.Serien"><span>Serien für dich</span></label>
+        <label class="emby-checkbox-label"><input is="emby-checkbox" type="checkbox" data-wert="Vorschlaege.Familienvideos"><span>Familienvideos wiederentdecken</span></label>
+        <label class="emby-checkbox-label"><input is="emby-checkbox" type="checkbox" data-wert="Vorschlaege.TopBewertet"><span>Top bewertet</span></label>
+        <label class="emby-checkbox-label"><input is="emby-checkbox" type="checkbox" data-wert="Vorschlaege.Musik"><span>Musik für dich</span></label>
+        <label class="emby-checkbox-label"><input is="emby-checkbox" type="checkbox" data-wert="Vorschlaege.Kurz"><span>Kurzer Abend? Filme bis 100 Minuten</span></label>
+        <label class="emby-checkbox-label"><input is="emby-checkbox" type="checkbox" data-wert="Vorschlaege.Jahrzehnt"><span>Filme aus einem Jahrzehnt</span></label>
+        <label class="emby-checkbox-label"><input is="emby-checkbox" type="checkbox" data-wert="Vorschlaege.Nochmal"><span>Nochmal ansehen</span></label>
+        <label class="emby-checkbox-label"><input is="emby-checkbox" type="checkbox" data-wert="KuerzlichHinzugefuegt"><span>Jellyfins „Kürzlich hinzugefügt“ zeigen</span></label>
+        <div class="inputContainer"><input is="emby-input" type="number" min="0" max="20" required data-wert="GenreReihen" label="Anzahl Genre-Reihen (0 = aus)"></div>
+        <div class="inputContainer">
+          <input is="emby-input" type="text" id="KupferKinoGenres" label="Bestimmte Genres, mit Komma getrennt">
+          <div class="fieldDescription">Leer lassen für eure häufigsten Genres.</div>
+        </div>
+
+        <h2>Film-Quiz</h2>
+        <label class="emby-checkbox-label"><input is="emby-checkbox" type="checkbox" data-wert="Quiz"><span>Film-Quiz anzeigen</span></label>
+        <div class="inputContainer"><input is="emby-input" type="number" min="1" max="50" required data-wert="QuizRunden" label="Fragen pro Spiel"></div>
+        <div class="inputContainer"><input is="emby-input" type="number" min="5" max="120" required data-wert="QuizSekunden" label="Sekunden, bis das Bild scharf ist"></div>
+
+        <button is="emby-button" type="submit" class="raised button-submit block"><span>Speichern</span></button>
+      </form>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var ID = '6f3c1c52-7d0b-4f0e-9a43-2b8e5f6c7a10';
+      var seite = document.querySelector('#KupferKinoSeite');
+      var formular = seite.querySelector('#KupferKinoFormular');
+      var welten = seite.querySelector('#KupferKinoWelten');
+      var genres = seite.querySelector('#KupferKinoGenres');
+
+      function teile(text) {
+        return text.split(',').map(function (t) { return t.trim(); }).filter(Boolean);
+      }
+
+      // "Vorschlaege.Kurz" zeigt auf das Feld Kurz in Vorschlaege
+      function jedesFeld(werte, tat) {
+        seite.querySelectorAll('[data-wert]').forEach(function (feld) {
+          var weg = feld.getAttribute('data-wert').split('.');
+          var ziel = weg.length > 1 ? (werte[weg[0]] = werte[weg[0]] || {}) : werte;
+          tat(feld, ziel, weg[weg.length - 1]);
+        });
+      }
+
+      seite.addEventListener('pageshow', function () {
+        Dashboard.showLoadingMsg();
+        ApiClient.getPluginConfiguration(ID).then(function (werte) {
+          jedesFeld(werte, function (feld, ziel, name) {
+            if (feld.type === 'checkbox') feld.checked = Boolean(ziel[name]);
+            else feld.value = ziel[name];
+          });
+          welten.value = (werte.Welten || []).map(function (w) {
+            return [w.Name, (w.Suche || []).join(', '), w.Farbe].join(' | ');
+          }).join('\n');
+          genres.value = (werte.Genres || []).join(', ');
+        }).finally(function () { Dashboard.hideLoadingMsg(); });
+      });
+
+      formular.addEventListener('submit', function (e) {
+        e.preventDefault();
+        Dashboard.showLoadingMsg();
+        ApiClient.getPluginConfiguration(ID).then(function (werte) {
+          jedesFeld(werte, function (feld, ziel, name) {
+            if (feld.type === 'checkbox') ziel[name] = feld.checked;
+            else ziel[name] = feld.type === 'number' ? Number(feld.value) : feld.value;
+          });
+          werte.Welten = welten.value.split('\n').map(function (zeile) {
+            var t = zeile.split('|').map(function (x) { return x.trim(); });
+            if (!t[0]) return null;
+            var suche = teile(t[1] || '');
+            return { Name: t[0], Suche: suche.length ? suche : [t[0]], Farbe: /^#[0-9a-f]{3,8}$/i.test(t[2] || '') ? t[2] : '' };
+          }).filter(Boolean);
+          werte.Genres = teile(genres.value);
+          return ApiClient.updatePluginConfiguration(ID, werte);
+        }).then(function (ergebnis) {
+          Dashboard.processPluginConfigurationUpdateResult(ergebnis);
+        }, function () {
+          Dashboard.hideLoadingMsg();
+          Dashboard.alert('Speichern hat nicht geklappt.');
+        });
+        return false;
+      });
+    })();
+  </script>
+</div>
+</body>
+</html>

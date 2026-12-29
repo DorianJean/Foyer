@@ -1,0 +1,1850 @@
+/* ==========================================================
+   KupferKino – komplettes Design (Netflix x Disney+ x Kupfer)
+   Ersetzt das gesamte bisherige benutzerdefinierte CSS.
+   Dashboard > Allgemein > Benutzerdefiniertes CSS
+   ========================================================== */
+
+:root {
+  /* Disney+ Nachtblau als Fläche, Kupfer als Akzent */
+  --bg-deep: #040714;
+  --bg-mid: #0d1433;
+  --surface: #131a3a;
+  --copper: #c87533;
+  --copper-light: #f3b886;
+  --copper-glow: rgba(200, 117, 51, 0.38);
+  --netflix-red: #e50914;
+  --text: #f3f5fb;
+  --text-dim: #aab2cf;
+  --ease: cubic-bezier(0.22, 0.8, 0.24, 1);
+}
+
+/* ---------- Grundlage ---------- */
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body,
+.backgroundContainer,
+.skinBody {
+  background: radial-gradient(ellipse at 20% 0%, var(--bg-mid) 0%, var(--bg-deep) 60%) fixed !important;
+  color: var(--text);
+  font-family: "Segoe UI", "Helvetica Neue", Arial, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.backdropContainer,
+.backgroundContainer.withBackdrop {
+  background-color: var(--bg-deep) !important;
+}
+
+::selection {
+  background: var(--copper);
+  color: #1b0f06;
+}
+
+/* Sichtbarer Fokus für Tastatur und Fernbedienung */
+a:focus-visible,
+button:focus-visible,
+.emby-button:focus-visible {
+  outline: 2px solid var(--copper-light);
+  outline-offset: 2px;
+}
+
+/* ---------- Kopfleiste ---------- */
+.skinHeader,
+.MuiAppBar-root {
+  background: linear-gradient(180deg, rgba(4, 7, 20, 0.92) 0%, rgba(4, 7, 20, 0) 100%) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+/* Alle Bibliotheks-Links neben dem Servernamen ausblenden */
+.MuiAppBar-root .MuiToolbar-root .MuiStack-root > a.MuiButton-sizeMedium {
+  display: none !important;
+}
+
+/* ---------- Seitenmenü ---------- */
+.mainDrawer {
+  background: linear-gradient(180deg, var(--bg-mid), var(--bg-deep)) !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.navMenuOption {
+  border-radius: 10px;
+  margin: 2px 10px;
+  transition: background 0.25s var(--ease);
+}
+
+.navMenuOption:hover {
+  background: rgba(255, 255, 255, 0.07) !important;
+}
+
+.navMenuOption-selected {
+  background: linear-gradient(135deg, var(--copper-light), var(--copper)) !important;
+  color: #1b0f06 !important;
+}
+
+/* ---------- Abschnittstitel ---------- */
+.sectionTitle {
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--text);
+}
+
+/* ---------- Poster-Karten ---------- */
+@keyframes kk-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.card {
+  animation: kk-card-in 0.5s var(--ease) both;
+}
+
+.cardBox {
+  border-radius: 12px;
+  transition: transform 0.35s var(--ease);
+}
+
+.cardScalable {
+  border-radius: 12px;
+  overflow: hidden;
+  transition: box-shadow 0.35s var(--ease);
+}
+
+.cardImageContainer,
+.cardOverlayContainer {
+  border-radius: 12px;
+}
+
+.cardImageContainer {
+  transition: transform 0.6s var(--ease), filter 0.35s var(--ease);
+}
+
+.cardBox:hover {
+  transform: translateY(-6px);
+  z-index: 5;
+}
+
+/* Heller Disney+-Rahmen mit Kupfer-Leuchten */
+.cardBox:hover .cardScalable {
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85), 0 14px 34px rgba(0, 0, 0, 0.6), 0 0 26px var(--copper-glow);
+}
+
+/* Bild zoomt innerhalb des Rahmens, wie bei Netflix */
+.cardBox:hover .cardImageContainer {
+  transform: scale(1.06);
+  filter: brightness(1.08);
+}
+
+.cardText {
+  color: var(--text);
+}
+
+.cardText-secondary {
+  color: var(--text-dim);
+}
+
+/* ---------- Fortschrittsbalken (Netflix-Rot) ---------- */
+.itemProgressBar {
+  background: rgba(255, 255, 255, 0.18) !important;
+  border-radius: 4px;
+  height: 4px;
+}
+
+.itemProgressBarForeground {
+  background: var(--netflix-red) !important;
+  border-radius: 4px;
+  box-shadow: 0 0 8px rgba(229, 9, 20, 0.6);
+}
+
+/* ---------- Buttons ---------- */
+.emby-button.button-submit,
+.emby-button.raised {
+  border-radius: 8px;
+  font-weight: 700;
+  transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+
+.emby-button.button-submit {
+  background: linear-gradient(135deg, var(--copper-light), var(--copper)) !important;
+  color: #1b0f06 !important;
+}
+
+.emby-button.button-submit:hover {
+  box-shadow: 0 0 22px var(--copper-glow);
+  transform: translateY(-1px);
+}
+
+/* Runde Aktionsbuttons auf der Detailseite */
+.detailButton {
+  border-radius: 50%;
+  transition: background 0.25s var(--ease), transform 0.2s var(--ease);
+}
+
+.detailButton:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Play-Button in Kupfer */
+.btnPlay.emby-button,
+.detailButton.btnPlay {
+  background: linear-gradient(135deg, var(--copper-light), var(--copper)) !important;
+  color: #1b0f06 !important;
+  border-radius: 10px;
+  font-weight: 700;
+}
+
+.btnPlay.emby-button:hover {
+  box-shadow: 0 0 22px var(--copper-glow);
+  transform: translateY(-1px);
+}
+
+/* ---------- Listen, Eingabefelder, Dialoge ---------- */
+.listItem {
+  transition: background 0.25s var(--ease);
+}
+
+.listItem:hover {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border-radius: 10px;
+}
+
+.emby-input,
+.emby-select,
+.emby-textarea {
+  background: var(--surface) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 8px;
+  color: var(--text) !important;
+  transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+
+.emby-input:focus,
+.emby-select:focus {
+  border-color: var(--copper) !important;
+  box-shadow: 0 0 0 3px var(--copper-glow);
+}
+
+.dialog,
+.formDialogContent {
+  background: var(--surface) !important;
+  border-radius: 16px;
+  color: var(--text);
+}
+
+/* ---------- Scrollbar ---------- */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 8px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--copper);
+}
+
+/* ==========================================================
+   Detailseite und Sammlungen
+   ========================================================== */
+
+.itemDetailPage,
+.itemDetailPage.page,
+.detailPageWrapperContainer,
+.detailPageContent {
+  background: transparent !important;
+}
+
+/* Hintergrundbild: leicht abgedunkelt, unten weich ausgeblendet */
+.itemBackdrop {
+  filter: brightness(0.8) saturate(1.1);
+}
+
+.itemBackdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(4, 7, 20, 0) 40%, var(--bg-deep) 100%);
+  pointer-events: none;
+}
+
+/* Titel-Logo (z. B. "Fantastic Beasts") mit weichem Schatten */
+.detailLogo {
+  filter: drop-shadow(0 6px 24px rgba(0, 0, 0, 0.65));
+}
+
+/* Glas-Band mit Titel */
+.detailRibbon {
+  background: rgba(13, 20, 51, 0.55) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top: 1px solid rgba(243, 184, 134, 0.28);
+  border-bottom: 1px solid rgba(243, 184, 134, 0.12);
+}
+
+/* Nur am Laptop/PC (Maus, breiter Bildschirm): Titel links, Buttons rechts, bündig mit dem Text darunter.
+   Auf Tablet und Fernseher bleibt Jellyfins eigenes Layout, damit der Titel nicht hinter dem Poster verschwindet. */
+@media (min-width: 1100px) and (pointer: fine) {
+.itemDetailPage .detailRibbon {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 1.5em;
+  height: auto !important;
+  min-height: 7.2em;
+  padding-top: 0.8em !important;
+  padding-bottom: 0.8em !important;
+}
+
+.itemDetailPage .detailPagePrimaryContainer .detailRibbon {
+  padding-left: 7.6vw !important;
+  padding-right: 4.2vw !important;
+  margin-left: 0 !important;
+}
+
+.itemDetailPage .detailRibbon .infoWrapper {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding-left: 0 !important;
+  text-align: left !important;
+  align-items: flex-start !important;
+}
+
+.itemDetailPage .detailRibbon .nameContainer,
+.itemDetailPage .detailRibbon .itemMiscInfo {
+  margin-left: 0 !important;
+  padding-left: 0 !important;
+  text-align: left !important;
+  justify-content: flex-start !important;
+}
+
+.itemDetailPage .mainDetailButtons {
+  flex: 0 0 auto !important;
+  margin: 0 !important;
+}
+}
+
+/* Tablet und Fernseher: Titelbereich linksbündig statt zentriert.
+   Der Abstand zum Poster bleibt Jellyfins eigener Wert. */
+.itemDetailPage .detailRibbon .infoWrapper,
+.itemDetailPage .detailRibbon .nameContainer {
+  text-align: left !important;
+  align-items: flex-start !important;
+}
+
+.itemDetailPage .detailRibbon .itemMiscInfo,
+.itemDetailPage .mainDetailButtons {
+  text-align: left !important;
+  justify-content: flex-start !important;
+}
+
+/* Tablet und Fernseher: Titelbereich beginnt rechts neben dem Poster.
+   Hochformat: Poster reicht bis ca. 25 % der Breite, Querformat bis ca. 22 %. */
+@media (max-width: 1099px), (pointer: coarse), (pointer: none) {
+  .itemDetailPage .detailPagePrimaryContainer .detailRibbon {
+    padding-left: 29vw !important;
+    padding-right: 4vw !important;
+  }
+}
+
+@media (orientation: landscape) and (max-width: 1099px),
+       (orientation: landscape) and (pointer: coarse),
+       (orientation: landscape) and (pointer: none) {
+  .itemDetailPage .detailPagePrimaryContainer .detailRibbon {
+    padding-left: 26vw !important;
+  }
+}
+
+/* Poster mit Kupfer-Glühen (ohne Hover-Bewegung) */
+.detailImageContainer .cardBox,
+.detailImageContainer .card,
+.detailImageContainer img {
+  border-radius: 16px !important;
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.65), 0 0 46px var(--copper-glow) !important;
+}
+
+.detailImageContainer .cardBox:hover {
+  transform: none;
+}
+
+.detailImageContainer .cardBox:hover .cardImageContainer {
+  transform: none;
+  filter: none;
+}
+
+/* Titel mit Kupfer-Verlauf und Akzentlinie */
+.itemDetailPage h1.itemName {
+  font-size: clamp(1.6rem, 2.4vw, 2.3rem);
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  background: linear-gradient(90deg, #ffffff 0%, var(--copper-light) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.itemDetailPage h1.itemName,
+.itemDetailPage h1.itemName bdi {
+  white-space: normal !important;
+  text-overflow: clip !important;
+  overflow: visible !important;
+}
+
+.itemDetailPage h1.itemName::after {
+  content: "";
+  display: block;
+  width: 64px;
+  height: 3px;
+  margin-top: 0.3em;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--copper-light), var(--copper));
+}
+
+.itemMiscInfo {
+  color: var(--text-dim);
+}
+
+/* Abschnittstitel auf Detailseiten */
+.itemDetailPage .sectionTitle {
+  font-weight: 800;
+  padding-left: 0.6em;
+  border-left: 3px solid var(--copper);
+}
+
+/* ==========================================================
+   Logo in der Kopfleiste
+   ========================================================== */
+.MuiAppBar-root .MuiButton-startIcon img {
+  content: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 256 256%22 width=%22256%22 height=%22256%22%3E%3Cdefs%3E%3ClinearGradient id=%22cu%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23f3b886%22/%3E%3Cstop offset=%220.5%22 stop-color=%22%23c87533%22/%3E%3Cstop offset=%221%22 stop-color=%22%238a4a1f%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22gloss%22 x1=%220%22 y1=%220%22 x2=%220%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23ffffff%22 stop-opacity=%220.28%22/%3E%3Cstop offset=%221%22 stop-color=%22%23ffffff%22 stop-opacity=%220%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x=%2216%22 y=%2216%22 width=%22224%22 height=%22224%22 rx=%2252%22 fill=%22url(%23cu)%22/%3E%3Crect x=%2216%22 y=%2216%22 width=%22224%22 height=%22112%22 rx=%2252%22 fill=%22url(%23gloss)%22/%3E%3Cg fill=%22%230d1433%22 opacity=%220.92%22%3E%3Crect x=%2232%22 y=%2233%22 width=%2214%22 height=%2222%22 rx=%224%22/%3E%3Crect x=%2232%22 y=%2275%22 width=%2214%22 height=%2222%22 rx=%224%22/%3E%3Crect x=%2232%22 y=%22117%22 width=%2214%22 height=%2222%22 rx=%224%22/%3E%3Crect x=%2232%22 y=%22159%22 width=%2214%22 height=%2222%22 rx=%224%22/%3E%3Crect x=%2232%22 y=%22201%22 width=%2214%22 height=%2222%22 rx=%224%22/%3E%3Crect x=%22210%22 y=%2233%22 width=%2214%22 height=%2222%22 rx=%224%22/%3E%3Crect x=%22210%22 y=%2275%22 width=%2214%22 height=%2222%22 rx=%224%22/%3E%3Crect x=%22210%22 y=%22117%22 width=%2214%22 height=%2222%22 rx=%224%22/%3E%3Crect x=%22210%22 y=%22159%22 width=%2214%22 height=%2222%22 rx=%224%22/%3E%3Crect x=%22210%22 y=%22201%22 width=%2214%22 height=%2222%22 rx=%224%22/%3E%3C/g%3E%3Cpath d=%22M104 86 L104 170 L176 128 Z%22 fill=%22%23040714%22 stroke=%22%23040714%22 stroke-width=%2214%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E");
+  max-height: 1.6em !important;
+  max-width: 1.6em !important;
+}
+
+/* ==========================================================
+   Bewegung reduzieren, falls im System gewünscht
+   ========================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .card {
+    animation: none;
+  }
+
+  .cardBox,
+  .cardImageContainer,
+  .emby-button,
+  .detailButton {
+    transition: none !important;
+  }
+
+  .cardBox:hover,
+  .cardBox:hover .cardImageContainer {
+    transform: none;
+  }
+}
+
+
+/* ==========================================================
+   KupferKino – Startseite
+   Ans Ende des bestehenden CSS (kupferkino-komplett.css) anhängen.
+   ========================================================== */
+
+/* ---------- Begrüßung ganz oben ---------- */
+.homeSectionsContainer::before {
+  content: "Willkommen bei KupferKino";
+  display: block;
+  padding: 0.9em 3.3% 0.1em;
+  font-size: clamp(1.8rem, 3.6vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  background: linear-gradient(90deg, #ffffff 0%, var(--copper-light) 70%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ---------- Reihen: sanftes Einblenden nacheinander ---------- */
+@keyframes kk-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.homeSectionsContainer > .verticalSection {
+  margin-bottom: 1.4em;
+  animation: kk-fade 0.7s var(--ease) both;
+}
+
+.homeSectionsContainer > .verticalSection:nth-child(2) { animation-delay: 0.08s; }
+.homeSectionsContainer > .verticalSection:nth-child(3) { animation-delay: 0.16s; }
+.homeSectionsContainer > .verticalSection:nth-child(4) { animation-delay: 0.24s; }
+.homeSectionsContainer > .verticalSection:nth-child(5) { animation-delay: 0.32s; }
+
+/* ---------- Reihen-Titel ---------- */
+.homeSectionsContainer .sectionTitle {
+  font-size: 1.45rem;
+  font-weight: 800;
+  padding-left: 0.6em;
+  border-left: 3px solid var(--copper);
+}
+
+/* ---------- Bibliotheks-Kacheln ("Meine Medien") ---------- */
+.defaultCardBackground1 {
+  background: linear-gradient(135deg, #8a4a1f 0%, #c87533 100%) !important;
+}
+
+.defaultCardBackground2 {
+  background: linear-gradient(135deg, #0d1433 0%, #1d3a7a 100%) !important;
+}
+
+.defaultCardBackground3 {
+  background: linear-gradient(135deg, #c87533 0%, #f3b886 100%) !important;
+}
+
+.defaultCardBackground4 {
+  background: linear-gradient(135deg, #131a3a 0%, #6a3a1a 100%) !important;
+}
+
+.defaultCardBackground5 {
+  background: linear-gradient(135deg, #1d3a7a 0%, #c87533 100%) !important;
+}
+
+.cardImageIcon {
+  color: rgba(255, 255, 255, 0.92);
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.35));
+}
+
+/* ---------- Waagerechte Reihen: Ränder weich ausblenden ---------- */
+.homeSectionsContainer .emby-scroller {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 2%, #000 96%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 2%, #000 96%, transparent 100%);
+}
+
+/* ---------- Bewegung reduzieren ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .homeSectionsContainer > .verticalSection {
+    animation: none;
+  }
+}
+
+
+/* ==========================================================
+   KupferKino – Extras: Videoplayer, Personen-Karten, Jahreszeiten
+   Ganz ans Ende des bestehenden CSS anhängen
+   (nach kupferkino-komplett.css und kupferkino-startseite.css).
+   ========================================================== */
+
+/* ==========================================================
+   1. Kacheln folgen jetzt den Theme-Farben (für die Jahreszeiten)
+   ========================================================== */
+.defaultCardBackground1 {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--copper) 55%, #000), var(--copper)) !important;
+}
+
+.defaultCardBackground2 {
+  background: linear-gradient(135deg, var(--bg-mid), color-mix(in srgb, var(--copper) 35%, var(--bg-mid))) !important;
+}
+
+.defaultCardBackground3 {
+  background: linear-gradient(135deg, var(--copper), var(--copper-light)) !important;
+}
+
+.defaultCardBackground4 {
+  background: linear-gradient(135deg, var(--surface), color-mix(in srgb, var(--copper) 50%, #000)) !important;
+}
+
+.defaultCardBackground5 {
+  background: linear-gradient(135deg, var(--bg-mid), var(--copper)) !important;
+}
+
+/* ==========================================================
+   2. Videoplayer
+   ========================================================== */
+
+/* Untere Leiste: Verlauf statt harter Fläche */
+.videoOsdBottom {
+  background: linear-gradient(0deg, rgba(4, 7, 20, 0.94) 0%, rgba(4, 7, 20, 0.62) 55%, rgba(4, 7, 20, 0) 100%) !important;
+  padding-bottom: 0.6em;
+}
+
+/* Titel */
+.osdTitle {
+  font-size: clamp(1.1rem, 1.8vw, 1.6rem);
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.7);
+}
+
+/* Zeitangaben */
+.osdPositionText,
+.osdDurationText,
+.endsAtText {
+  font-variant-numeric: tabular-nums;
+  color: var(--text-dim);
+}
+
+/* Fortschrittsbalken: Netflix-Rot, wächst beim Darüberfahren */
+.osdControls .mdl-slider-background-flex-inner {
+  background: rgba(255, 255, 255, 0.18) !important;
+  border-radius: 4px;
+  transition: transform 0.2s var(--ease);
+}
+
+.osdControls .sliderContainer:hover .mdl-slider-background-flex-inner {
+  transform: scaleY(1.7);
+}
+
+.osdControls .mdl-slider-background-lower {
+  background: var(--netflix-red) !important;
+  border-radius: 4px;
+  box-shadow: 0 0 10px rgba(229, 9, 20, 0.55);
+}
+
+.osdControls .mdl-slider-background-upper {
+  background: rgba(255, 255, 255, 0.32) !important;
+  border-radius: 4px;
+}
+
+/* Reglerknopf */
+.osdControls .mdl-slider::-webkit-slider-thumb {
+  background: var(--netflix-red) !important;
+  box-shadow: 0 0 10px rgba(229, 9, 20, 0.6);
+}
+
+.osdControls .mdl-slider::-moz-range-thumb {
+  background: var(--netflix-red) !important;
+  box-shadow: 0 0 10px rgba(229, 9, 20, 0.6);
+}
+
+/* Zeit-Blase beim Darüberfahren */
+.sliderBubble {
+  background: rgba(13, 20, 51, 0.92) !important;
+  border: 1px solid rgba(243, 184, 134, 0.4);
+  border-radius: 8px;
+  color: var(--text) !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* Steuerbuttons: rund, weiche Hover-Animation */
+.osdControls .buttons button {
+  border-radius: 50%;
+  transition: background 0.25s var(--ease), transform 0.2s var(--ease);
+}
+
+.osdControls .buttons button:hover {
+  background: rgba(255, 255, 255, 0.12);
+  transform: scale(1.1);
+}
+
+/* Pause/Play als Kupfer-Kreis */
+.osdControls .btnPause {
+  background: linear-gradient(135deg, var(--copper-light), var(--copper)) !important;
+  color: #1b0f06 !important;
+  box-shadow: 0 0 20px var(--copper-glow);
+}
+
+.osdControls .btnPause:hover {
+  background: linear-gradient(135deg, var(--copper-light), var(--copper)) !important;
+  transform: scale(1.12);
+}
+
+/* ==========================================================
+   3. Personen-Karten (Besetzung) als Kreise
+   ========================================================== */
+.personCard .cardScalable {
+  border-radius: 50%;
+}
+
+.personCard .cardPadder-overflowPortrait {
+  padding-bottom: 100% !important;
+}
+
+.personCard .cardImageContainer,
+.personCard .cardOverlayContainer {
+  border-radius: 50%;
+  background-position: 50% 20% !important;
+}
+
+.personCard .cardBox {
+  padding: 0.4em;
+}
+
+.personCard .cardText-first {
+  font-weight: 700;
+}
+
+.personCard .cardText-secondary {
+  font-size: 0.85em;
+}
+
+.personCard .cardBox:hover .cardScalable {
+  box-shadow: 0 0 0 3px var(--copper), 0 14px 34px rgba(0, 0, 0, 0.6), 0 0 28px var(--copper-glow);
+}
+
+/* ==========================================================
+   4. Jahreszeiten-Themen
+   kupferkino.js wählt das Thema automatisch nach Datum.
+   Fest einstellen: oben im Script bei "jahreszeit".
+   Außerhalb der Themen gilt das normale Kupfer-Design.
+   ========================================================== */
+
+/* THEMA WINTER / WEIHNACHTEN: Eisblau, Rot und Gold, mit Schnee */
+:root[data-kk-zeit="winter"] {
+  --bg-deep: #050b1a;
+  --bg-mid: #0f2347;
+  --surface: #14284f;
+  --copper: #d9323a;
+  --copper-light: #ffd27a;
+  --copper-glow: rgba(217, 50, 58, 0.4);
+}
+
+@keyframes kk-snow {
+  to {
+    background-position: 0 200px;
+  }
+}
+
+:root[data-kk-zeit="winter"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.55;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px, #fff, transparent),
+    radial-gradient(2px 2px at 40px 70px, #fff, transparent),
+    radial-gradient(3px 3px at 90px 40px, #fff, transparent),
+    radial-gradient(2px 2px at 130px 80px, #fff, transparent),
+    radial-gradient(3px 3px at 160px 120px, #fff, transparent);
+  background-size: 200px 200px;
+  animation: kk-snow 14s linear infinite;
+}
+
+:root[data-kk-zeit="winter"] body:has(.videoPlayerContainer)::before {
+  display: none;
+}
+
+:root[data-kk-zeit="winter"] body:has(#videoOsdPage:not(.hide))::before {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-kk-zeit="winter"] body::before {
+    animation: none;
+  }
+}
+
+/* THEMA HALLOWEEN: Violett und Orange */
+:root[data-kk-zeit="halloween"] {
+  --bg-deep: #0a0514;
+  --bg-mid: #1a0f2e;
+  --surface: #22123a;
+  --copper: #ff7a1a;
+  --copper-light: #ffb066;
+  --copper-glow: rgba(255, 122, 26, 0.4);
+}
+
+/* THEMA FRÜHLING: Dunkles Grün und frisches Hellgrün */
+:root[data-kk-zeit="fruehling"] {
+  --bg-deep: #07120d;
+  --bg-mid: #10261c;
+  --surface: #14301f;
+  --copper: #4fbf7a;
+  --copper-light: #c8f0b0;
+  --copper-glow: rgba(79, 191, 122, 0.4);
+}
+
+/* THEMA SOMMER: Tiefes Meerblau und Sonnengelb */
+:root[data-kk-zeit="sommer"] {
+  --bg-deep: #041826;
+  --bg-mid: #0e3550;
+  --surface: #0f4466;
+  --copper: #ff9f1c;
+  --copper-light: #ffe08a;
+  --copper-glow: rgba(255, 159, 28, 0.4);
+}
+
+/* ---- Bewegung reduzieren (Player und Karten) ---- */
+@media (prefers-reduced-motion: reduce) {
+  .osdControls .buttons button,
+  .osdControls .mdl-slider-background-flex-inner {
+    transition: none !important;
+  }
+}
+
+
+/* ==========================================================
+   KupferKino – Login-Seite
+   ========================================================== */
+
+@keyframes kk-login-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Hintergrund mit sanftem Leuchten oben */
+#loginPage {
+  background: radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--copper) 24%, var(--bg-mid)) 0%, var(--bg-deep) 62%) !important;
+}
+
+/* Eigenes Logo statt Jellyfin-Symbol */
+#loginPage .imgLogoIcon {
+  content: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 256 256%22 width=%22256%22 height=%22256%22%3E%3Cdefs%3E%3ClinearGradient id=%22cu%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23f3b886%22/%3E%3Cstop offset=%220.5%22 stop-color=%22%23c87533%22/%3E%3Cstop offset=%221%22 stop-color=%22%238a4a1f%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22gloss%22 x1=%220%22 y1=%220%22 x2=%220%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23ffffff%22 stop-opacity=%220.28%22/%3E%3Cstop offset=%221%22 stop-color=%22%23ffffff%22 stop-opacity=%220%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x=%2216%22 y=%2216%22 width=%22224%22 height=%22224%22 rx=%2252%22 fill=%22url(%23cu)%22/%3E%3Crect x=%2216%22 y=%2216%22 width=%22224%22 height=%22112%22 rx=%2252%22 fill=%22url(%23gloss)%22/%3E%3Cg fill=%22%230d1433%22 opacity=%220.92%22%3E%3Crect x=%2232%22 y=%2233%22 width=%2214%22 height=%2222%22 rx=%224%22/%3E%3Crect x=%2232%22 y=%2275%22 width=%2214%22 height=%2222%22 rx=%224%22/%3E%3Crect x=%2232%22 y=%22117%22 width=%2214%22 height=%2222%22 rx=%224%22/%3E%3Crect x=%2232%22 y=%22159%22 width=%2214%22 height=%2222%22 rx=%224%22/%3E%3Crect x=%2232%22 y=%22201%22 width=%2214%22 height=%2222%22 rx=%224%22/%3E%3Crect x=%22210%22 y=%2233%22 width=%2214%22 height=%2222%22 rx=%224%22/%3E%3Crect x=%22210%22 y=%2275%22 width=%2214%22 height=%2222%22 rx=%224%22/%3E%3Crect x=%22210%22 y=%22117%22 width=%2214%22 height=%2222%22 rx=%224%22/%3E%3Crect x=%22210%22 y=%22159%22 width=%2214%22 height=%2222%22 rx=%224%22/%3E%3Crect x=%22210%22 y=%22201%22 width=%2214%22 height=%2222%22 rx=%224%22/%3E%3C/g%3E%3Cpath d=%22M104 86 L104 170 L176 128 Z%22 fill=%22%23040714%22 stroke=%22%23040714%22 stroke-width=%2214%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E");
+  width: 96px !important;
+  height: 96px !important;
+  max-width: 96px !important;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 30px var(--copper-glow));
+}
+
+/* Glas-Karte um das Anmeldeformular */
+#loginPage .manualLoginForm,
+#loginPage .visualLoginForm {
+  max-width: 26em;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 1.6em 1.6em 1.2em;
+  background: rgba(13, 20, 51, 0.55);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(243, 184, 134, 0.28);
+  border-radius: 20px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 60px var(--copper-glow);
+  animation: kk-login-in 0.7s var(--ease) both;
+}
+
+/* Schriftzug über den Eingabefeldern */
+#loginPage .manualLoginForm::before {
+  content: "KupferKino";
+  display: block;
+  margin-bottom: 0.5em;
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  background: linear-gradient(90deg, #ffffff 0%, var(--copper-light) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Anmelden-Button über die ganze Breite */
+#loginPage .button-submit {
+  width: 100%;
+  padding: 0.9em 1em;
+  font-size: 1.05rem;
+}
+
+/* Nebenlinks dezent */
+#loginPage .btnForgotPassword,
+#loginPage .btnQuick,
+#loginPage .btnManual,
+#loginPage .btnCancel,
+#loginPage .btnSelectServer {
+  color: var(--text-dim);
+  transition: color 0.25s var(--ease);
+}
+
+#loginPage .btnForgotPassword:hover,
+#loginPage .btnQuick:hover,
+#loginPage .btnManual:hover,
+#loginPage .btnCancel:hover,
+#loginPage .btnSelectServer:hover {
+  color: var(--copper-light);
+}
+
+/* Hinweistext */
+#loginPage .loginDisclaimerContainer,
+#loginPage .loginDisclaimer {
+  color: var(--text-dim);
+  font-size: 0.85em;
+}
+
+/* Profilauswahl: runde Avatare */
+#loginPage .card .cardScalable,
+#loginPage .card .cardImageContainer {
+  border-radius: 50%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #loginPage .manualLoginForm,
+  #loginPage .visualLoginForm {
+    animation: none;
+  }
+}
+
+/* ==========================================================
+   KupferKino – Banner, Profilauswahl und Genre-Reihen
+   Gehört zu kupferkino.js. Ohne das Script bleibt die Startseite
+   wie bisher, und die Profilauswahl zeigt den normalen Hintergrund.
+   ========================================================== */
+
+/* ---------- Gemeinsam: Bildebenen und Filmtitel ---------- */
+.kk-bild {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: 50% 20%;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+
+.kk-bild.kk-an {
+  opacity: 1;
+}
+
+.kk-name {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(1.8rem, 4vw, 3.4rem);
+  font-weight: 800;
+  line-height: 1.08;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.7);
+}
+
+.kk-name img {
+  display: block;
+  max-width: min(26rem, 70vw);
+  max-height: 9rem;
+  object-fit: contain;
+  object-position: left bottom;
+  filter: drop-shadow(0 6px 24px rgba(0, 0, 0, 0.65));
+}
+
+/* ---------- Banner auf der Startseite ---------- */
+.kk-banner {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  height: clamp(22rem, 62vh, 44rem);
+  margin: 0 3.3% 1.6em;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+}
+
+/* Abdunklung, damit der Text auf jedem Bild lesbar bleibt */
+.kk-banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(4, 7, 20, 0.88) 0%, rgba(4, 7, 20, 0.45) 45%, rgba(4, 7, 20, 0) 75%),
+    linear-gradient(0deg, rgba(4, 7, 20, 0.8) 0%, rgba(4, 7, 20, 0) 50%);
+}
+
+.kk-inhalt {
+  position: relative;
+  z-index: 1;
+  max-width: 48rem;
+  padding: 2.2rem 2.4rem;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.kk-bereit .kk-inhalt {
+  opacity: 1;
+}
+
+.kk-infos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3em 1.1em;
+  margin-top: 0.9em;
+  color: var(--copper-light);
+  font-weight: 600;
+}
+
+.kk-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  max-width: 34rem;
+  margin: 0.7em 0 0;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.kk-banner .kk-knoepfe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8em;
+  margin-top: 1.3em;
+}
+
+.kk-knopf {
+  min-height: 48px;
+  padding: 0 1.6em;
+  border: 0;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.kk-knopf[hidden] {
+  display: none;
+}
+
+.kk-start {
+  background: #fff;
+  color: #0b0f1f;
+}
+
+.kk-mehr {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+.kk-start:hover {
+  background: var(--copper-light);
+}
+
+.kk-mehr:hover {
+  background: rgba(255, 255, 255, 0.32);
+}
+
+.kk-knopf:focus-visible,
+.kk-punkt:focus-visible {
+  outline: 3px solid var(--copper-light);
+  outline-offset: 2px;
+}
+
+.kk-punkte {
+  position: absolute;
+  z-index: 1;
+  right: 1.4rem;
+  bottom: 1.4rem;
+  display: flex;
+}
+
+/* Kleine Punkte mit großer Tippfläche */
+.kk-punkt {
+  width: 28px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.5) 0 4px, transparent 5px);
+}
+
+.kk-punkt[aria-current="true"] {
+  background: radial-gradient(circle, var(--copper-light) 0 6px, transparent 7px);
+}
+
+/* Mit Banner braucht es die Begrüßungszeile nicht mehr */
+.kk-banner ~ .homeSectionsContainer::before {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .kk-banner {
+    height: 32rem;
+    border-radius: 14px;
+  }
+
+  .kk-inhalt {
+    padding: 1.4rem 1.2rem 3.4rem;
+  }
+
+  .kk-punkte {
+    right: auto;
+    left: 0.6rem;
+    bottom: 0.5rem;
+  }
+}
+
+/* ---------- Profilauswahl wie bei Netflix ---------- */
+.kk-login-buehne {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.kk-login-buehne::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, var(--bg-deep) 0%, var(--bg-deep) 18%, rgba(4, 7, 20, 0.6) 48%, rgba(4, 7, 20, 0.1) 100%);
+}
+
+#loginPage .kk-name {
+  margin: 0 auto 1.6rem;
+  text-align: center;
+}
+
+#loginPage .kk-name img {
+  margin: 0 auto;
+  max-height: min(8rem, 18vh);
+  object-position: center bottom;
+}
+
+#loginPage > .padded-bottom-page {
+  position: relative;
+  z-index: 1;
+}
+
+/* Profile unten statt in der Glas-Karte */
+#loginPage.kk-login-film:has(.visualLoginForm:not(.hide)) {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+#loginPage.kk-login-film:has(.visualLoginForm:not(.hide)) > .padded-bottom-page {
+  margin-top: auto !important;
+  margin-bottom: 0 !important;
+  padding-bottom: 1.5rem !important;
+}
+
+#loginPage .visualLoginForm {
+  max-width: none;
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+#loginPage .visualLoginForm h1 {
+  margin: 0 0 0.6em !important;
+  font-size: 0;
+}
+
+#loginPage .visualLoginForm h1::after {
+  content: "Profil wählen";
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--text-dim);
+}
+
+#loginPage #divUsers {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+#loginPage #divUsers .card {
+  width: 9.5rem !important;
+}
+
+#loginPage #divUsers .cardScalable,
+#loginPage #divUsers .cardImageContainer {
+  border-radius: 18px;
+}
+
+#loginPage #divUsers .cardText {
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Nebenaktionen als kleine Textlinks in einer Reihe */
+#loginPage .readOnlyContent {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: none;
+  margin: 0.6rem auto 0 !important;
+}
+
+#loginPage .readOnlyContent .emby-button {
+  width: auto;
+  margin: 0;
+  background: none !important;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+@media (max-width: 600px) {
+  #loginPage #divUsers .card {
+    width: 7.5rem !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kk-bild,
+  .kk-inhalt {
+    transition: none;
+  }
+}
+
+/* ---------- "Überrasch mich" ---------- */
+.kk-zufall {
+  display: contents;
+}
+
+.kk-knopf:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+/* ---------- Genre-Reihen ---------- */
+.kk-reihen {
+  padding-bottom: 2em;
+}
+
+.kk-reihe {
+  margin: 0 0 1.6em;
+}
+
+.kk-reihenkopf {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 3.3%;
+}
+
+.kk-reihenkopf .sectionTitle {
+  margin: 0.4em 0;
+  padding-left: 0.6em;
+  border-left: 3px solid var(--copper);
+  font-size: 1.45rem;
+  font-weight: 800;
+}
+
+.kk-pfeile {
+  display: none;
+}
+
+.kk-pfeil {
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--text);
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.kk-pfeil:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+@media (hover: hover) {
+  .kk-pfeile {
+    display: flex;
+  }
+}
+
+.kk-reihe .kk-karten {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 1rem;
+  overflow-x: auto;
+  padding: 0.7rem 3.3%;
+  scroll-padding: 0 3.3%;
+  scrollbar-width: none;
+}
+
+.kk-reihe .kk-karten::-webkit-scrollbar {
+  display: none;
+}
+
+.kk-karte {
+  flex: 0 0 clamp(7.5rem, 13vw, 11.5rem);
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+}
+
+.kk-karte img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: 12px;
+  background: var(--surface);
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+
+.kk-karte span {
+  display: block;
+  overflow: hidden;
+  margin-top: 0.6em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (hover: hover) {
+  .kk-karte:hover img {
+    transform: translateY(-4px);
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85), 0 14px 34px rgba(0, 0, 0, 0.6), 0 0 26px var(--copper-glow);
+  }
+}
+
+.kk-karte:focus-visible,
+.kk-pfeil:focus-visible {
+  outline: 3px solid var(--copper-light);
+  outline-offset: 3px;
+  border-radius: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kk-karte img {
+    transition: none;
+  }
+}
+
+/* ---------- Kino-Intro ---------- */
+@keyframes kk-intro-logo {
+  0% { opacity: 0; transform: scale(0.55); }
+  30% { opacity: 1; transform: scale(1.06); }
+  45%, 100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes kk-intro-text {
+  0%, 25% { opacity: 0; letter-spacing: 0.35em; }
+  70%, 100% { opacity: 1; letter-spacing: 0.02em; }
+}
+
+.kk-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.6rem;
+  background: radial-gradient(circle at 50% 45%, var(--bg-mid) 0%, #02030a 62%);
+  transition: opacity 0.45s ease;
+}
+
+.kk-intro-ende {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.kk-intro-logo {
+  width: clamp(8rem, 22vmin, 13rem);
+  aspect-ratio: 1;
+  background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 256 256%22 width=%22256%22 height=%22256%22%3E%3Cdefs%3E%3ClinearGradient id=%22cu%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23f3b886%22/%3E%3Cstop offset=%220.5%22 stop-color=%22%23c87533%22/%3E%3Cstop offset=%221%22 stop-color=%22%238a4a1f%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22gloss%22 x1=%220%22 y1=%220%22 x2=%220%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23ffffff%22 stop-opacity=%220.28%22/%3E%3Cstop offset=%221%22 stop-color=%22%23ffffff%22 stop-opacity=%220%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x=%2216%22 y=%2216%22 width=%22224%22 height=%22224%22 rx=%2252%22 fill=%22url(%23cu)%22/%3E%3Crect x=%2216%22 y=%2216%22 width=%22224%22 height=%22112%22 rx=%2252%22 fill=%22url(%23gloss)%22/%3E%3Cg fill=%22%230d1433%22 opacity=%220.92%22%3E%3Crect x=%2232%22 y=%2233%22 width=%2214%22 height=%2222%22 rx=%224%22/%3E%3Crect x=%2232%22 y=%2275%22 width=%2214%22 height=%2222%22 rx=%224%22/%3E%3Crect x=%2232%22 y=%22117%22 width=%2214%22 height=%2222%22 rx=%224%22/%3E%3Crect x=%2232%22 y=%22159%22 width=%2214%22 height=%2222%22 rx=%224%22/%3E%3Crect x=%2232%22 y=%22201%22 width=%2214%22 height=%2222%22 rx=%224%22/%3E%3Crect x=%22210%22 y=%2233%22 width=%2214%22 height=%2222%22 rx=%224%22/%3E%3Crect x=%22210%22 y=%2275%22 width=%2214%22 height=%2222%22 rx=%224%22/%3E%3Crect x=%22210%22 y=%22117%22 width=%2214%22 height=%2222%22 rx=%224%22/%3E%3Crect x=%22210%22 y=%22159%22 width=%2214%22 height=%2222%22 rx=%224%22/%3E%3Crect x=%22210%22 y=%22201%22 width=%2214%22 height=%2222%22 rx=%224%22/%3E%3C/g%3E%3Cpath d=%22M104 86 L104 170 L176 128 Z%22 fill=%22%23040714%22 stroke=%22%23040714%22 stroke-width=%2214%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E") center / contain no-repeat;
+  filter: drop-shadow(0 0 50px rgba(200, 117, 51, 0.6));
+  animation: kk-intro-logo 2s var(--ease) both;
+}
+
+.kk-intro-text {
+  color: #f3b886;
+  font-size: clamp(2.2rem, 7vmin, 4.2rem);
+  font-weight: 800;
+  white-space: nowrap;
+  animation: kk-intro-text 2s var(--ease) both;
+}
+
+/* ---------- Film-Quiz ---------- */
+.kk-quiz {
+  box-sizing: border-box;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 1rem clamp(1rem, 4vw, 3rem);
+  border: 0;
+  background: var(--bg-deep);
+  color: var(--text);
+}
+
+.kk-quiz[open] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.kk-quiz > * {
+  width: 100%;
+  max-width: 64rem;
+}
+
+.kk-quiz-kopf {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-weight: 700;
+}
+
+.kk-quiz-punkte {
+  margin-left: auto;
+  color: var(--copper-light);
+  font-variant-numeric: tabular-nums;
+}
+
+.kk-quiz-rahmen {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.kk-quiz-bild {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.12);
+  filter: blur(55px);
+}
+
+.kk-quiz-bild:not([src]) {
+  visibility: hidden;
+}
+
+.kk-quiz-laeuft .kk-quiz-bild {
+  filter: blur(0);
+  transition: filter var(--kk-dauer) cubic-bezier(0.3, 0.2, 0.6, 1);
+}
+
+.kk-quiz-scharf .kk-quiz-bild {
+  filter: none;
+  transform: none;
+  transition: filter 0.4s ease, transform 0.4s ease;
+}
+
+.kk-quiz-balken {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 6px;
+  background: var(--copper-light);
+  transform-origin: left;
+}
+
+.kk-quiz-laeuft .kk-quiz-balken {
+  transform: scaleX(0);
+  transition: transform var(--kk-dauer) linear;
+}
+
+.kk-quiz-scharf .kk-quiz-balken {
+  visibility: hidden;
+}
+
+.kk-quiz-meldung {
+  margin: 0;
+  text-align: center;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.kk-quiz-antworten {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+}
+
+.kk-quiz-antworten .kk-knopf {
+  min-height: 56px;
+  padding: 0.5em 1em;
+}
+
+.kk-quiz-antworten .kk-knopf:disabled {
+  cursor: default;
+}
+
+.kk-quiz-antworten .kk-richtig {
+  background: #1f8a4c;
+  opacity: 1;
+}
+
+.kk-quiz-antworten .kk-falsch {
+  background: #a3262c;
+  opacity: 1;
+}
+
+.kk-quiz-weiter {
+  grid-column: 1 / -1;
+}
+
+.kk-quiz-ende {
+  justify-content: center;
+}
+
+.kk-quiz-ende .kk-quiz-rahmen {
+  display: none;
+}
+
+.kk-quiz-ende .kk-quiz-kopf {
+  position: absolute;
+  top: 1rem;
+  width: calc(100% - 2 * clamp(1rem, 4vw, 3rem));
+}
+
+.kk-quiz-ende .kk-quiz-kopf .kk-knopf {
+  margin-left: auto;
+}
+
+.kk-quiz-meldung strong {
+  display: block;
+  margin-bottom: 0.2em;
+  color: var(--copper-light);
+  font-size: clamp(2.6rem, 9vw, 5rem);
+}
+
+.kk-quiz-ende .kk-quiz-antworten {
+  max-width: 34rem;
+  margin-top: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kk-intro-logo,
+  .kk-intro-text {
+    animation: none;
+  }
+}
+
+/* ---------- "Kürzlich hinzugefügt" für alle Bibliotheken ausblenden ----------
+   Jellyfin legt diese Reihen gemeinsam in einen Block, nur dort sind sie verschachtelt. */
+.kk-ohne-neu .homeSectionsContainer > div:has(> .verticalSection) {
+  display: none;
+}
+
+/* ---------- Andere Kartenformen ---------- */
+.kk-quer .kk-karte {
+  flex-basis: clamp(12rem, 22vw, 19rem);
+}
+
+.kk-quer .kk-karte img {
+  aspect-ratio: 16 / 9;
+}
+
+.kk-quadrat .kk-karte img {
+  aspect-ratio: 1;
+}
+
+/* ---------- Banner: Fortschritt bei angefangenen Titeln ---------- */
+.kk-fortschritt {
+  height: 5px;
+  max-width: 24rem;
+  margin-top: 0.9em;
+  border-radius: 3px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.kk-fortschritt[hidden] {
+  display: none;
+}
+
+.kk-fortschritt > div {
+  height: 100%;
+  background: var(--netflix-red);
+}
+
+/* ---------- Welten ---------- */
+.kk-welten {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(11rem, 24rem);
+  gap: 1rem;
+  margin: 0 0 1.2em;
+  padding: 0.5rem 3.3%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.kk-welten::-webkit-scrollbar {
+  display: none;
+}
+
+.kk-welt {
+  --kk-welt: var(--copper-light);
+  position: relative;
+  height: clamp(6.5rem, 12vw, 9.5rem);
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--surface), var(--bg-mid));
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.14);
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+  transition: transform 0.3s var(--ease);
+}
+
+.kk-welt img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease);
+}
+
+/* Abdunklung und Rahmen liegen ueber dem Bild */
+.kk-welt::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(0deg, rgba(4, 7, 20, 0.88) 0%, rgba(4, 7, 20, 0.15) 75%);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.14);
+  transition: box-shadow 0.3s var(--ease);
+}
+
+.kk-welt span {
+  position: absolute;
+  z-index: 1;
+  left: 1rem;
+  right: 1rem;
+  bottom: 0.8rem;
+  overflow: hidden;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+@media (hover: hover) {
+  .kk-welt:hover {
+    transform: translateY(-4px);
+  }
+
+  .kk-welt:hover img {
+    transform: scale(1.06);
+  }
+
+  .kk-welt:hover::after {
+    box-shadow: inset 0 0 0 3px var(--kk-welt);
+  }
+}
+
+.kk-welt:focus-visible {
+  outline: 3px solid var(--copper-light);
+  outline-offset: 2px;
+}
+
+.kk-weltseite {
+  --kk-welt: var(--copper-light);
+  box-sizing: border-box;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: clamp(6rem, 24vh, 14rem) 4vw 3rem;
+  border: 0;
+  overflow-y: auto;
+  background: var(--bg-deep);
+  color: var(--text);
+}
+
+.kk-welt-hintergrund {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 75vh;
+  background-size: cover;
+  background-position: 50% 20%;
+}
+
+.kk-welt-hintergrund::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(0deg, var(--bg-deep) 0%, rgba(4, 7, 20, 0.2) 70%),
+    linear-gradient(90deg, rgba(4, 7, 20, 0.85) 0%, rgba(4, 7, 20, 0) 65%);
+}
+
+.kk-welt-zu {
+  position: fixed;
+  z-index: 2;
+  top: 1rem;
+  right: 4vw;
+  background: rgba(4, 7, 20, 0.7);
+}
+
+.kk-welt-kopf,
+.kk-weltseite .kk-gitter {
+  position: relative;
+  z-index: 1;
+}
+
+.kk-welt-stand {
+  margin: 0.6em 0 0;
+  color: var(--kk-welt);
+  font-weight: 700;
+}
+
+.kk-weltseite .kk-fortschritt > div {
+  background: var(--kk-welt);
+}
+
+.kk-weltseite .kk-knoepfe {
+  display: flex;
+  margin-top: 1.3em;
+}
+
+.kk-weltseite .kk-gitter {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(clamp(6.5rem, 14vw, 11.5rem), 1fr));
+  gap: 1.4rem 1rem;
+  margin-top: 2.4rem;
+}
+
+.kk-gesehen {
+  position: relative;
+}
+
+.kk-gesehen img {
+  opacity: 0.55;
+}
+
+.kk-gesehen::before {
+  content: "✓";
+  position: absolute;
+  z-index: 1;
+  top: 0.5rem;
+  right: 0.5rem;
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 50%;
+  background: var(--kk-welt);
+  color: #0b0f1f;
+  font-weight: 800;
+  line-height: 1.7rem;
+}
+
+/* ---------- Abzeichen "NEU" und "4K" ---------- */
+.kk-karte {
+  position: relative;
+}
+
+.card[data-kk-neu] .cardScalable::before,
+.card[data-kk4k] .cardScalable::after,
+.kk-karte[data-kk-neu]::before,
+.kk-karte[data-kk4k]::after {
+  position: absolute;
+  z-index: 2;
+  top: 0.5rem;
+  left: 0.5rem;
+  right: auto;
+  width: auto;
+  height: auto;
+  padding: 0.25em 0.55em;
+  border-radius: 6px;
+  pointer-events: none;
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.card[data-kk-neu] .cardScalable::before,
+.kk-karte[data-kk-neu]::before {
+  content: "NEU";
+  background: var(--netflix-red);
+  color: #fff;
+}
+
+.card[data-kk-neu="folge"] .cardScalable::before,
+.kk-karte[data-kk-neu="folge"]::before {
+  content: "NEUE FOLGE";
+}
+
+.card[data-kk4k] .cardScalable::after,
+.kk-karte[data-kk4k]::after {
+  content: "4K";
+  background: rgba(4, 7, 20, 0.85);
+  color: #fff;
+}
+
+/* Beide Abzeichen: untereinander */
+.card[data-kk-neu][data-kk4k] .cardScalable::after,
+.kk-karte[data-kk-neu][data-kk4k]::after {
+  top: 2.1rem;
+}
+
+/* ---------- Quiz-Bestenliste ---------- */
+.kk-bestenliste {
+  width: min(24rem, 100%);
+  margin: 1.2rem auto 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: platz;
+  font-size: 1.05rem;
+}
+
+.kk-bestenliste li {
+  counter-increment: platz;
+  display: flex;
+  gap: 0.8em;
+  padding: 0.5em 0.2em;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.kk-bestenliste li::before {
+  content: counter(platz) ".";
+  color: var(--copper-light);
+}
+
+.kk-bestenliste li span:last-child {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Platzhalter, bis eine Reihe in Sicht kommt ---------- */
+.kk-reihe .kk-karten.kk-leer {
+  box-sizing: border-box;
+  height: calc(clamp(7.5rem, 13vw, 11.5rem) * 1.5 + 3.6rem);
+}
+
+.kk-reihe .kk-karten.kk-quer.kk-leer {
+  height: calc(clamp(12rem, 22vw, 19rem) * 0.5625 + 3.6rem);
+}
+
+.kk-reihe .kk-karten.kk-quadrat.kk-leer {
+  height: calc(clamp(7.5rem, 13vw, 11.5rem) + 3.6rem);
+}
