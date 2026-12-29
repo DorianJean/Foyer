@@ -116,6 +116,20 @@
         stickerZahl: ['{0} Sticker', '{0} stickers', '{0} vignettes', '{0} cromos'],
         einkleben: ['Einkleben', 'Stick them in', 'Coller', 'Pegar'],
         nochmalVersuchen: ['Noch einmal versuchen', 'Try again', 'Réessayer', 'Intentar de nuevo'],
+        silber: ['Silber', 'Silver', 'Argent', 'Plata'],
+        gold: ['Gold', 'Gold', 'Or', 'Oro'],
+        holo: ['Holo', 'Holo', 'Holo', 'Holo'],
+        legende: ['Legendär', 'Legendary', 'Légendaire', 'Legendario'],
+        normal: ['Normal', 'Common', 'Commune', 'Normal'],
+        alleUmdrehen: ['Alle umdrehen', 'Flip all', 'Tout retourner', 'Girar todos'],
+        umdrehen: ['Tippe auf eine Karte, um sie umzudrehen', 'Tap a card to flip it', 'Touche une carte pour la retourner', 'Toca una carta para girarla'],
+        verdeckt: ['Verdeckter Sticker {0}', 'Hidden sticker {0}', 'Vignette cachée {0}', 'Cromo oculto {0}'],
+        zumFilm: ['Zum Film', 'Go to movie', 'Voir le film', 'Ir a la película'],
+        seltenFrage: ['Wie bekomme ich seltene Sticker?', 'How do I get rare stickers?', 'Comment obtenir des vignettes rares ?', '¿Cómo consigo cromos raros?'],
+        seltenSilber: ['Silber: Titel mit einer Bewertung ab 8,0', 'Silver: titles rated 8.0 or higher', 'Argent : titres notés 8,0 ou plus', 'Plata: títulos con nota de 8,0 o más'],
+        seltenGold: ['Gold: deine Favoriten und Filme, die du mindestens dreimal gesehen hast. Klappt auch nachträglich.', 'Gold: your favorites and movies you watched at least three times. Works later, too.', 'Or : tes favoris et les films vus au moins trois fois. Fonctionne aussi après coup.', 'Oro: tus favoritos y las películas que has visto al menos tres veces. También funciona más tarde.'],
+        seltenHolo: ['Holo: Glück, etwa jeder 12. Sticker', 'Holo: luck, about 1 in 12 stickers', 'Holo : la chance, environ 1 vignette sur 12', 'Holo: suerte, más o menos 1 de cada 12 cromos'],
+        seltenLegende: ['Legendär: großes Glück, etwa jeder 50. Sticker', 'Legendary: great luck, about 1 in 50 stickers', 'Légendaire : beaucoup de chance, environ 1 vignette sur 50', 'Legendario: mucha suerte, más o menos 1 de cada 50 cromos'],
         ueberrasch: ['Überrasch mich', 'Surprise me', 'Surprends-moi', 'Sorpréndeme'],
         suche: ['Suche Film …', 'Finding a movie …', 'Recherche d’un film…', 'Buscando una película…'],
         keinFilm: ['Kein Film gefunden', 'No movie found', 'Aucun film trouvé', 'No se encontró ninguna película'],
@@ -1308,19 +1322,74 @@
         return seiten;
     }
 
+    // Hintergrundbilder erst laden, wenn die Karte in Sicht kommt
+    function wennSichtbar(e, tat) {
+        e.fyFuelle = tat;
+        if (inSicht) inSicht.observe(e);
+        else tat();
+    }
+
+    // Glueck steht fest, sobald man Profil und Titel kennt: Neu laden bringt nichts,
+    // und jedes Familienmitglied hat andere seltene Sticker.
+    const SELTEN = ['normal', 'silber', 'gold', 'holo', 'legende'];
+
+    function gluecksZahl(text) {
+        let h = 2166136261;
+        for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 16777619);
+        h ^= h >>> 15;
+        h = Math.imul(h, 2246822507);
+        h ^= h >>> 13;
+        return (h >>> 0) % 10000;
+    }
+
+    function seltenheit(t) {
+        const zahl = gluecksZahl(merker.benutzer + t.Id);
+        const daten = t.UserData || {};
+        if (zahl < 200) return 'legende';
+        if (zahl < 1030) return 'holo';
+        if (daten.IsFavorite || daten.PlayCount >= 3) return 'gold';
+        if (t.CommunityRating >= 8) return 'silber';
+        return 'normal';
+    }
+
+    // Motiv der Seite nach Genre. Jellyfin liefert die Namen je nach Sprache.
+    const MOTIVE = [
+        ['weltall', /sci|science|zukunft|ficci|space|weltraum|star/i], ['horror', /horror|terror|grusel|mystery|thriller/i],
+        ['fantasy', /fantas|magi|zauber|märchen|potter/i], ['action', /action|acci|krieg|war|guerr|ninja/i],
+        ['romantik', /roman|liebe|love|amour|drama|drame/i], ['krimi', /krimi|crime|crimen|polici/i],
+        ['musik', /musi|music|concert/i], ['natur', /doku|docu|natur/i],
+        ['spass', /anim|kom[öo]d|comed|com[ée]d|famil|kids|kinder|enfant|infantil/i], ['berge', /abenteuer|advent|avent|western|history|histor/i]
+    ];
+
+    function motivVon(seite) {
+        const direkt = MOTIVE.find(function (m) { return m[1].test(seite.name); });
+        if (direkt) return direkt[0];
+        const genres = seite.plaetze.map(function (p) { return (p.titel.Genres || [])[0] || ''; }).join(' ');
+        const ueber = MOTIVE.find(function (m) { return m[1].test(genres); });
+        return ueber ? ueber[0] : 'film';
+    }
+
+    // Filmbild im Hintergrund: bevorzugt von einem Titel, den man schon hat
+    function seitenBild(seite, kleben, breite) {
+        const mit = seite.plaetze.map(function (p) { return p.titel; }).filter(function (t) { return t.BackdropImageTags && t.BackdropImageTags.length; });
+        const t = mit.find(function (x) { return kleben.has(x.Id); }) || mit[0];
+        return t ? 'url("' + bildUrl(t.Id, 'Backdrop/0', t.BackdropImageTags[0], breite) + '")' : 'none';
+    }
+
     function baueSticker(platz, voll) {
         const t = platz.titel;
-        const s = el('button', 'fy-sticker itemAction' + (voll ? ' fy-glitzer' : ''));
+        const art = seltenheit(t);
+        const s = el('button', 'fy-sticker fy-art-' + art + (voll ? ' fy-glitzer' : ''));
         s.type = 'button';
-        s.dataset.action = 'link';
-        verknuepfe(s, { id: t.Id, server: t.ServerId, typ: t.Type, medium: t.MediaType });
+        s.setAttribute('aria-label', t.Name + (art === 'normal' ? '' : ', ' + txt(art)));
         // Leicht schief, aber immer gleich schief
         s.style.setProperty('--fy-schief', ((platz.nr * 7) % 5 - 2) * 0.7 + 'deg');
         const bild = el('img');
         bild.alt = '';
         bild.loading = 'lazy';
         bild.src = bildUrl(t.Id, 'Primary', t.ImageTags.Primary, stufe(190 * Math.min(window.devicePixelRatio || 1, 2)));
-        s.append(bild, el('span', 'fy-stickername', t.Name), el('span', 'fy-stickernr', String(platz.nr)));
+        s.append(bild, el('i', 'fy-folie'), el('span', 'fy-stickername', t.Name), el('span', 'fy-stickernr', String(platz.nr)));
+        if (art !== 'normal') s.appendChild(el('span', 'fy-stickerart', txt(art)));
         return s;
     }
 
@@ -1339,7 +1408,67 @@
         const inhalt = el('div', 'fy-albuminhalt');
         inhalt.setAttribute('aria-live', 'polite');
         inhalt.appendChild(el('p', 'fy-albumtext', txt('ladeTitel')));
-        fenster.append(kopf, inhalt);
+        const kulisse = el('div', 'fy-kulisse');
+        kulisse.append(el('div', 'fy-kulissenbild'), el('div', 'fy-motiv'), el('div', 'fy-staub'));
+        fenster.append(kulisse, kopf, inhalt);
+        let lupe = null;
+
+        function setzeKulisse(bild, motiv, farbe) {
+            kulisse.firstChild.style.backgroundImage = bild;
+            kulisse.children[1].className = 'fy-motiv fy-motiv-' + motiv;
+            if (farbe) fenster.style.setProperty('--fy-seite', farbe);
+            else fenster.style.removeProperty('--fy-seite');
+        }
+
+        // Sticker gross, kippt mit Maus oder Finger
+        function zeigeGross(platz, voll, ausloeser) {
+            if (lupe) return;
+            const t = platz.titel;
+            const art = seltenheit(t);
+            lupe = el('div', 'fy-lupe');
+            const s = baueSticker(platz, voll);
+            s.classList.add('fy-gross');
+            s.tabIndex = -1;
+            s.querySelector('img').src = bildUrl(t.Id, 'Primary', t.ImageTags.Primary, 640);
+            const text = el('div', 'fy-lupentext');
+            text.append(el('h3', '', t.Name), el('p', '', [t.ProductionYear, txt(art)].filter(Boolean).join(' · ')));
+            const huelle = el('div');
+            huelle.innerHTML = '<div is="emby-itemscontainer" class="itemsContainer fy-knoepfe" data-contextmenu="false" data-multiselect="false"></div>';
+            const film = el('button', 'fy-knopf fy-start itemAction', txt(t.Type === 'Series' ? 'zurSerie' : 'zumFilm'));
+            film.type = 'button';
+            film.dataset.action = 'link';
+            verknuepfe(film, { id: t.Id, server: t.ServerId, typ: t.Type, medium: t.MediaType });
+            const weg = knopf(txt('schliessen'), 'fy-mehr', schliesseLupe);
+            huelle.firstChild.append(film, weg);
+            text.appendChild(huelle.firstChild);
+            lupe.append(s, text);
+            lupe.fyAusloeser = ausloeser;
+            lupe.addEventListener('click', function (e) { if (e.target === lupe) schliesseLupe(); });
+            lupe.addEventListener('pointermove', function (e) {
+                if (RUHIG.matches) return;
+                const r = s.getBoundingClientRect();
+                const x = Math.max(-1, Math.min(1, (e.clientX - r.left - r.width / 2) / r.width));
+                const y = Math.max(-1, Math.min(1, (e.clientY - r.top - r.height / 2) / r.height));
+                s.style.setProperty('--fy-x', x.toFixed(3));
+                s.style.setProperty('--fy-y', y.toFixed(3));
+            });
+            fenster.appendChild(lupe);
+            weg.focus();
+        }
+
+        function schliesseLupe() {
+            if (!lupe) return;
+            const zurueckZu = lupe.fyAusloeser;
+            lupe.remove();
+            lupe = null;
+            if (zurueckZu && zurueckZu.isConnected) zurueckZu.focus();
+        }
+        // Escape schliesst erst den grossen Sticker, dann das Album
+        fenster.addEventListener('cancel', function (e) {
+            if (!lupe) return;
+            e.preventDefault();
+            schliesseLupe();
+        });
 
         let seiten = [];
         let kleben = new Set();
@@ -1368,6 +1497,7 @@
         }
 
         function leere(mitZurueck) {
+            schliesseLupe();
             inhalt.textContent = '';
             zurueck.hidden = !mitZurueck;
             fenster.scrollTop = 0;
@@ -1393,10 +1523,26 @@
             const alle = seiten.reduce(function (s, x) { return s + x.plaetze.length; }, 0);
             const meine = seiten.reduce(function (s, x) { return s + anzahl(x); }, 0);
             const voll = seiten.filter(function (s) { return anzahl(s) === s.plaetze.length; }).length;
+            const beste = seiten.slice().sort(function (a, b) { return anzahl(b) / b.plaetze.length - anzahl(a) / a.plaetze.length; })[0];
+            setzeKulisse(seitenBild(beste, kleben, fuellBreite(window.innerWidth, window.innerHeight)), 'film');
             const titel = el('div', 'fy-albumtitel');
             titel.append(el('h2', 'fy-name', txt('album')),
                 el('p', 'fy-albumtext', txt('albumStand', meine, alle) + ' · ' + txt('vollSeiten', voll, seiten.length)), balken(meine, alle));
+            const zaehler = el('ul', 'fy-schaetze');
+            SELTEN.slice(1).reverse().forEach(function (art) {
+                const n = seiten.reduce(function (summe, s) {
+                    return summe + s.plaetze.filter(function (p) { return kleben.has(p.titel.Id) && seltenheit(p.titel) === art; }).length;
+                }, 0);
+                const li = el('li', 'fy-schatz-' + art);
+                li.append(el('b', '', String(n)), el('span', '', txt(art)));
+                zaehler.appendChild(li);
+            });
+            titel.appendChild(zaehler);
             if (neu.length) titel.appendChild(knopf(txt('oeffnePaeckchen', neu.length), 'fy-start', paeckchen));
+            const hilfe = el('details', 'fy-hilfe');
+            hilfe.appendChild(el('summary', '', txt('seltenFrage')));
+            ['seltenLegende', 'seltenHolo', 'seltenGold', 'seltenSilber'].forEach(function (k) { hilfe.appendChild(el('p', '', txt(k))); });
+            titel.appendChild(hilfe);
             inhalt.appendChild(titel);
             const gitter = el('div', 'fy-seitenliste');
             seiten.forEach(function (s, nr) {
@@ -1404,6 +1550,9 @@
                 const k = el('button', 'fy-seitenkarte' + (da === s.plaetze.length ? ' fy-voll' : ''));
                 k.type = 'button';
                 if (s.farbe) k.style.setProperty('--fy-seite', s.farbe);
+                const grund = el('i', 'fy-kartengrund');
+                k.appendChild(grund);
+                wennSichtbar(k, function () { grund.style.backgroundImage = seitenBild(s, kleben, 500); });
                 const faecher = el('div', 'fy-faecher');
                 s.plaetze.filter(function (p) { return kleben.has(p.titel.Id); }).slice(-3).forEach(function (p) {
                     const b = el('img');
@@ -1424,8 +1573,13 @@
             const s = seiten[nr];
             const da = anzahl(s);
             const voll = da === s.plaetze.length;
+            const motiv = motivVon(s);
+            const bild = seitenBild(s, kleben, fuellBreite(window.innerWidth, window.innerHeight));
+            setzeKulisse(bild, motiv, s.farbe);
             const blatt = el('section', 'fy-blatt' + (voll ? ' fy-voll' : ''));
-            if (s.farbe) blatt.style.setProperty('--fy-seite', s.farbe);
+            const druck = el('div', 'fy-druck');
+            druck.style.backgroundImage = bild;
+            blatt.append(druck, el('div', 'fy-motiv fy-motiv-' + motiv));
             const oben = el('div', 'fy-blattkopf');
             oben.append(el('h2', '', s.name), el('span', '', voll ? '★ ' + txt('seiteVoll') : da + ' / ' + s.plaetze.length));
             const huelle = el('div');
@@ -1436,6 +1590,7 @@
                 const t = p.titel;
                 if (kleben.has(t.Id)) {
                     const st = baueSticker(p, voll);
+                    st.addEventListener('click', function () { zeigeGross(p, voll, st); });
                     if (frisch && frisch.has(t.Id)) st.classList.add('fy-frisch');
                     platz.appendChild(st);
                 } else {
@@ -1477,14 +1632,19 @@
 
         function paeckchen() {
             leere(true);
-            const inhaltPack = neu.slice(0, JE_PAECKCHEN);
+            // Das Beste kommt zum Schluss
+            const inhaltPack = neu.slice(0, JE_PAECKCHEN).sort(function (a, b) {
+                return SELTEN.indexOf(seltenheit(a.titel)) - SELTEN.indexOf(seltenheit(b.titel));
+            });
+            setzeKulisse('none', 'film');
             const buehne = el('div', 'fy-packbuehne');
+            const strahlen = el('div', 'fy-strahlen');
             const pack = el('button', 'fy-pack');
             pack.type = 'button';
             pack.setAttribute('aria-label', txt('aufreissen'));
             pack.append(el('span', 'fy-packlogo'), el('strong', '', kinoName()), el('span', '', txt('stickerZahl', inhaltPack.length)));
             const hinweis = el('p', 'fy-albumtext', txt('aufreissen'));
-            buehne.append(pack, hinweis);
+            buehne.append(strahlen, pack, hinweis);
             inhalt.appendChild(buehne);
             pack.focus();
             pack.addEventListener('click', function () {
@@ -1493,14 +1653,48 @@
                 setTimeout(function () {
                     if (!lebt) return;
                     buehne.textContent = '';
+                    buehne.appendChild(strahlen);
                     const faecher = el('div', 'fy-ausgepackt');
-                    inhaltPack.forEach(function (p, i) {
-                        const s = baueSticker(p, false);
-                        // Hier zum Anschauen, nicht zum Weiterklicken
-                        s.classList.remove('itemAction');
-                        s.tabIndex = -1;
-                        s.style.animationDelay = i * 0.18 + 's';
-                        faecher.appendChild(s);
+                    let offen = 0;
+                    const karten = inhaltPack.map(function (p, i) {
+                        const art = seltenheit(p.titel);
+                        const karte = el('button', 'fy-karte3d fy-ahnung-' + art);
+                        karte.type = 'button';
+                        karte.setAttribute('aria-label', txt('verdeckt', i + 1));
+                        karte.style.animationDelay = i * 0.12 + 's';
+                        const innen = el('span', 'fy-innen');
+                        const hinten = el('span', 'fy-ruecken');
+                        hinten.appendChild(el('span', 'fy-packlogo'));
+                        // Im Knopf darf kein Knopf stecken: hier nur das Aussehen des Stickers
+                        const vorn = el('span', 'fy-vorn');
+                        const st = baueSticker(p, false);
+                        const flach = el('span', st.className);
+                        flach.append.apply(flach, Array.from(st.childNodes));
+                        vorn.appendChild(flach);
+                        innen.append(hinten, vorn);
+                        karte.appendChild(innen);
+                        karte.addEventListener('click', function () {
+                            if (karte.classList.contains('fy-offen')) return;
+                            karte.classList.add('fy-offen');
+                            karte.setAttribute('aria-label', st.getAttribute('aria-label'));
+                            offen++;
+                            if (SELTEN.indexOf(art) >= 3 && !RUHIG.matches) {
+                                strahlen.className = 'fy-strahlen fy-jubel-' + art;
+                                if (art === 'legende') setTimeout(function () { if (lebt) konfetti(buehne); }, 350);
+                            }
+                            if (offen === karten.length) {
+                                alleAuf.hidden = true;
+                                tipp.hidden = true;
+                                weiter.hidden = false;
+                                weiter.focus();
+                            }
+                        });
+                        faecher.appendChild(karte);
+                        return karte;
+                    });
+                    const tipp = el('p', 'fy-albumtext', txt('umdrehen'));
+                    const alleAuf = knopf(txt('alleUmdrehen'), 'fy-mehr', function () {
+                        karten.forEach(function (k, i) { setTimeout(function () { if (lebt) k.click(); }, RUHIG.matches ? 0 : i * 260); });
                     });
                     const weiter = knopf(txt('einkleben'), 'fy-start', function () {
                         weiter.disabled = true;
@@ -1524,8 +1718,9 @@
                             weiter.textContent = txt('nochmalVersuchen');
                         });
                     });
-                    buehne.append(faecher, weiter);
-                    weiter.focus();
+                    weiter.hidden = true;
+                    buehne.append(faecher, tipp, alleAuf, weiter);
+                    karten[0].focus();
                 }, RUHIG.matches ? 0 : 650);
             });
         }

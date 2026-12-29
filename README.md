@@ -7,7 +7,7 @@ A cinema-style home screen for [Jellyfin](https://jellyfin.org). *[Deutsche Anle
 - Worlds: a page for each franchise or collection, with progress
 - Suggestion and genre rows, "Surprise me", NEW and 4K badges
 - Trailers in the banner (local trailer files only, never streamed from the internet)
-- Sticker album: every watched movie or finished show is a sticker, packs to tear open, sparkling complete pages
+- Sticker album: every watched movie or finished show is a sticker, packs to tear open, four rarities, sparkling complete pages
 - Kids profiles: larger tiles, no trailers, only age-appropriate suggestions
 - Movie quiz with a leaderboard shared by all profiles
 - Your own name, logo and colors, seasonal designs, optional intro
